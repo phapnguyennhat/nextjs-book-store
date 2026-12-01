@@ -9,15 +9,15 @@ import { CheckEmail } from "@/components/auth/check-email";
 import { SignInForm } from "@/components/auth/sign-in-form";
 
 /** Sign-in form, or the "verify your email" step when the backend refuses an unverified account. */
-export function SignIn() {
-  const t = useTranslations("SignIn");
+export function SignIn({ admin = false }: { admin?: boolean }) {
+  const t = useTranslations(admin ? "AdminSignIn" : "SignIn");
   // Kept in memory, not the URL, so the address doesn't end up in history or server logs.
   const [unverifiedEmail, setUnverifiedEmail] = React.useState<string | null>(
     null,
   );
 
   // Signed in already: on the way out (see useGuestOnly), so render nothing.
-  if (useGuestOnly()) return null;
+  if (useGuestOnly(admin)) return null;
 
   if (unverifiedEmail) {
     return (
@@ -33,13 +33,13 @@ export function SignIn() {
     <AuthCard
       title={t("title")}
       description={t("description")}
-      footer={{
-        prompt: t("noAccount"),
-        href: "/sign-up",
-        label: t("signUpLink"),
-      }}
+      footer={
+        admin
+          ? undefined
+          : { prompt: t("noAccount"), href: "/sign-up", label: t("signUpLink") }
+      }
     >
-      <SignInForm onUnverified={setUnverifiedEmail} />
+      <SignInForm admin={admin} onUnverified={setUnverifiedEmail} />
     </AuthCard>
   );
 }

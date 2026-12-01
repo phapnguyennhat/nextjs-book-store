@@ -158,7 +158,8 @@
     "unverifiedDescription": "This account isn’t verified yet. We just sent a new verification link to:",
     "unverifiedHint": "Open the email, press “Verify email”, then come back and sign in. The link works for 24 hours. Can’t find it? Check your spam folder.",
     "backToSignIn": "Back to sign in"
-  },  "ForgotPassword": {
+  },
+  "ForgotPassword": {
     "metaTitle": "Forgot password",
     "title": "Forgot your password?",
     "description": "Enter your account’s email and we’ll send you a link to set a new password.",
@@ -269,8 +270,9 @@
       "label": "Store name"
     },
     "slug": {
-      "label": "Store address",
-      "hint": "Your store’s link: thoth.vn/shops/your-address. Lowercase, numbers and hyphens."
+      "label": "Store link",
+      "hint": "Your store’s link: {url}. Lowercase, numbers and hyphens.",
+      "placeholder": "your-address"
     },
     "description": {
       "label": "Description (optional)",
@@ -283,8 +285,7 @@
       "label": "Store email"
     },
     "pickupAddress": {
-      "label": "Pickup address",
-      "hint": "Where couriers collect orders. Not shown to buyers."
+      "label": "Pickup address"
     },
     "submit": "Create store",
     "save": "Next step"
@@ -343,7 +344,11 @@
       "BUSINESS_LICENSE": "JPEG, PNG or PDF, up to 5 MB."
     },
     "taxCodeHint": "10 digits, or 13 for a branch (0101234567-001).",
-    "bankCodeHint": "Short name, e.g. VCB, TCB, BIDV.",
+    "bankCodeHint": "Search by name or code, e.g. VCB, Techcombank.",
+    "bankSearch": "Search banks…",
+    "bankLoading": "Loading banks…",
+    "bankNone": "No bank found.",
+    "bankLoadFailed": "Couldn't load the bank list. Reload the page to try again.",
     "accountHolderHint": "Must match your legal name or business name, as the bank prints it.",
     "pickDate": "Pick a date",
     "saveDraft": "Save draft",
@@ -357,7 +362,24 @@
       "previewAlt": "Uploaded document",
       "wrongType": "This file type isn’t accepted here.",
       "tooBig": "The file is larger than 5 MB.",
-      "failed": "Upload failed. Please try again."
+      "failed": "Upload failed. Please try again.",
+      "dropHint": "Drag a file here",
+      "savedFile": "Uploaded file",
+      "remove": "Remove file"
     }
+  },
+  "AdminSignIn": {
+    "metaTitle": "Admin sign in",
+    "title": "Admin console",
+    "description": "Sign in with an administrator account.",
+    "notAdmin": "This account doesn’t have admin access."
+  },
+  "Admin": {
+    "metaTitle": "Admin",
+    "title": "Admin console",
+    "signedInAs": "Signed in as {name}",
+    "signOut": "Sign out",
+    "forbidden": "This account doesn’t have admin access.",
+    "switchAccount": "Sign in with another account"
   }
 }

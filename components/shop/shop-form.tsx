@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Controller, useForm, type Path } from "react-hook-form";
+import { Controller, useForm, useWatch, type Path } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRightIcon, CircleAlertIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -72,6 +72,9 @@ export function ShopForm({
         },
   });
 
+  const slug = useWatch({ control: form.control, name: "slug" });
+  const shopUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/shops/${slug || t("slug.placeholder")}`;
+
   async function onSubmit(values: ShopValues) {
     setFormError(null);
     try {
@@ -112,6 +115,10 @@ export function ShopForm({
             <Input
               {...field}
               {...props}
+              // Slugs are lowercase-only; fold as the user types instead of rejecting on submit.
+              onChange={(e) =>
+                field.onChange(name === "slug" ? e.target.value.toLowerCase() : e)
+              }
               id={`shop-${name}`}
               aria-invalid={fieldState.invalid}
             />
@@ -139,14 +146,14 @@ export function ShopForm({
         {text(
           "slug",
           { autoCapitalize: "none", spellCheck: false },
-          t("slug.hint"),
+          t("slug.hint", { url: shopUrl }),
         )}
         {text("description", {}, t("description.hint"))}
         <div className="grid gap-5 sm:grid-cols-2">
           {text("phone", { type: "tel", inputMode: "tel", autoComplete: "tel" })}
           {text("email", { type: "email", inputMode: "email", autoComplete: "email" })}
         </div>
-        {text("pickupAddress", { autoComplete: "street-address" }, t("pickupAddress.hint"))}
+        {text("pickupAddress", { autoComplete: "street-address" })}
         <div className="flex flex-col sm:flex-row sm:items-center">
           <Button
             type="submit"

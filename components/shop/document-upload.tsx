@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { FileTextIcon, ImageIcon, UploadIcon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { FileTextIcon, ImageIcon, UploadIcon, XIcon } from "lucide-react";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { ApiError } from "@/lib/api/client";
 import { uploadDocument, type DocumentType } from "@/lib/api/shop";
@@ -40,13 +40,19 @@ export function DocumentUpload({
   const t = useTranslations("Kyc.upload");
   const te = useTranslations("Errors");
   const locale = useLocale();
+  const format = useFormatter();
   const accepted =
     type === "BUSINESS_LICENSE" ? [...IMAGE_TYPES, "application/pdf"] : IMAGE_TYPES;
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const [local, setLocal] = React.useState<{ url: string; pdf: boolean } | null>(
-    null,
-  );
+  const [local, setLocal] = React.useState<{
+    url: string;
+    pdf: boolean;
+    name?: string;
+    size?: number;
+  } | null>(null);
+  // The license may be a PDF, so it gets a short drop zone and a file card instead of an image preview.
+  const compact = type === "BUSINESS_LICENSE";
 
   React.useEffect(
     () => () => {
@@ -55,9 +61,10 @@ export function DocumentUpload({
     [local],
   );
 
-  async function pick(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    e.target.value = ""; // picking the same file again still fires change
+  const [dragging, setDragging] = React.useState(false);
+  const blocked = busy || !!disabled;
+
+  async function pick(file: File | undefined) {
     if (!file) return;
     setError(null);
     if (!accepted.includes(file.type)) return setError(t("wrongType"));
@@ -68,6 +75,8 @@ export function DocumentUpload({
       setLocal({
         url: URL.createObjectURL(file),
         pdf: file.type === "application/pdf",
+        name: file.name,
+        size: file.size,
       });
       onChange(key);
     } catch (err) {
@@ -85,13 +94,32 @@ export function DocumentUpload({
 
   return (
     <div className="flex flex-col gap-2">
+      {/* Drop target is a mouse convenience; the file button below stays the accessible path. */}
       <div
+        onDragOver={(e) => {
+          if (blocked) return;
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          if (!blocked) void pick(e.dataTransfer.files[0]);
+        }}
         className={cn(
-          "flex aspect-[3/2] items-center justify-center overflow-hidden rounded-lg border border-dashed border-input bg-muted/50",
+          "flex items-center justify-center overflow-hidden rounded-lg border border-dashed border-input bg-muted/50 transition-colors",
           invalid && "border-destructive",
+          compact ? "h-20 gap-2 text-sm text-muted-foreground" : "aspect-[3/2]",
+          dragging && "border-ring bg-ring/10",
         )}
       >
-        {preview && !preview.pdf ? (
+        {compact ? (
+          <>
+            <UploadIcon aria-hidden="true" className="size-4" />
+            {t("dropHint")}
+          </>
+        ) : preview && !preview.pdf ? (
           // Plain <img>: presigned S3 links aren't worth configuring next/image remotePatterns for.
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -111,22 +139,67 @@ export function DocumentUpload({
         className={cn(
           buttonVariants({ variant: "outline" }),
           "relative w-full cursor-pointer focus-within:ring-3 focus-within:ring-ring/50",
-          (busy || disabled) && "pointer-events-none opacity-50",
+          blocked && "pointer-events-none opacity-50",
         )}
       >
         <input
           id={id}
           type="file"
           accept={accepted.join(",")}
-          disabled={busy || disabled}
+          disabled={blocked}
           aria-invalid={invalid}
           aria-describedby={describedBy}
-          onChange={(e) => void pick(e)}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = ""; // picking the same file again still fires change
+            void pick(file);
+          }}
           className="sr-only"
         />
         {busy ? <Spinner data-icon="inline-start" /> : <UploadIcon data-icon="inline-start" />}
         {busy ? t("uploading") : value ? t("replace") : t("choose")}
       </label>
+      {compact && value && (
+        <div className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm">
+          <FileTextIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <div className="flex min-w-0 flex-1 flex-col">
+            {preview?.url ? (
+              <a
+                href={preview.url}
+                target="_blank"
+                rel="noreferrer"
+                className="truncate underline-offset-4 hover:underline"
+              >
+                {local?.name ?? t("savedFile")}
+              </a>
+            ) : (
+              <span className="truncate">{local?.name ?? t("savedFile")}</span>
+            )}
+            {/* Only known for a file picked this session; the saved document comes back as a bare link. */}
+            {local?.size !== undefined && (
+              <span className="text-xs text-muted-foreground">
+                {format.number(local.size / 1024 ** (local.size < 1024 ** 2 ? 1 : 2), {
+                  maximumFractionDigits: 1,
+                })}{" "}
+                {local.size < 1024 ** 2 ? "KB" : "MB"}
+              </span>
+            )}
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            disabled={blocked}
+            aria-label={t("remove")}
+            onClick={() => {
+              setLocal(null);
+              onChange("");
+            }}
+          >
+            <XIcon />
+          </Button>
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}

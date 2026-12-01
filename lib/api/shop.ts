@@ -131,3 +131,20 @@ export async function uploadDocument(
   if (!res.ok) throw new ApiError({ status: res.status }); // S3 answers XML, not a problem detail
   return key;
 }
+
+/** Mirrors BankResponse (VietQR reference data). `code` is what KYC's bank.bankCode holds. */
+export type Bank = {
+  code: string;
+  bin: string;
+  name: string;
+  shortName: string;
+  logo: string;
+  swiftCode: string | null;
+  transferSupported: boolean;
+  lookupSupported: boolean;
+};
+
+/** Public, ~80 rows, sorted by short name. */
+export function listBanks(locale: string) {
+  return api<Bank[]>("/api/banks", { locale });
+}
