@@ -11,15 +11,17 @@ import { safeNext } from "@/lib/safe-redirect";
  * access cookie expired but the refresh cookie still holds the session: only the browser can see that.
  * Returns true once the visitor is known to be signed in, so the page can stop rendering its form.
  */
-export function useGuestOnly() {
+export function useGuestOnly(admin = false) {
   const { user } = useSession();
   const router = useRouter();
+  // Admin sign-in only skips the form for admins: a signed-in shopper may still sign in as an admin.
+  const leave = !!user && (!admin || user.role === "ADMIN");
 
   React.useEffect(() => {
-    if (!user) return;
+    if (!leave) return;
     const next = new URLSearchParams(window.location.search).get("next");
-    router.replace(safeNext(next));
-  }, [user, router]);
+    router.replace(safeNext(next, admin ? "/admin" : "/"));
+  }, [leave, admin, router]);
 
-  return !!user;
+  return leave;
 }

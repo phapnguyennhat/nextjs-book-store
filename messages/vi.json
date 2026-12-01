@@ -158,7 +158,8 @@
     "unverifiedDescription": "Tài khoản này chưa được xác thực. Chúng tôi vừa gửi liên kết xác thực mới đến:",
     "unverifiedHint": "Mở email và nhấn “Xác thực email”, rồi quay lại đăng nhập. Liên kết có hiệu lực trong 24 giờ. Không thấy email? Hãy xem mục Thư rác.",
     "backToSignIn": "Quay lại đăng nhập"
-  },  "ForgotPassword": {
+  },
+  "ForgotPassword": {
     "metaTitle": "Quên mật khẩu",
     "title": "Quên mật khẩu?",
     "description": "Nhập email tài khoản, chúng tôi sẽ gửi liên kết để bạn đặt mật khẩu mới.",
@@ -269,8 +270,9 @@
       "label": "Tên cửa hàng"
     },
     "slug": {
-      "label": "Địa chỉ cửa hàng",
-      "hint": "Đường dẫn cửa hàng: thoth.vn/shops/dia-chi-cua-ban. Chữ thường, số và dấu gạch ngang."
+      "label": "Đường dẫn cửa hàng",
+      "hint": "Đường dẫn cửa hàng: {url}. Chữ thường, số và dấu gạch ngang.",
+      "placeholder": "dia-chi-cua-ban"
     },
     "description": {
       "label": "Mô tả (không bắt buộc)",
@@ -283,8 +285,7 @@
       "label": "Email cửa hàng"
     },
     "pickupAddress": {
-      "label": "Địa chỉ lấy hàng",
-      "hint": "Nơi đơn vị vận chuyển đến lấy hàng. Không hiển thị cho người mua."
+      "label": "Địa chỉ lấy hàng"
     },
     "submit": "Tạo cửa hàng",
     "save": "Bước tiếp theo"
@@ -343,7 +344,11 @@
       "BUSINESS_LICENSE": "JPEG, PNG hoặc PDF, tối đa 5 MB."
     },
     "taxCodeHint": "10 chữ số, hoặc 13 cho chi nhánh (0101234567-001).",
-    "bankCodeHint": "Tên viết tắt, ví dụ VCB, TCB, BIDV.",
+    "bankCodeHint": "Tìm theo tên hoặc mã, ví dụ VCB, Techcombank.",
+    "bankSearch": "Tìm ngân hàng…",
+    "bankLoading": "Đang tải danh sách ngân hàng…",
+    "bankNone": "Không tìm thấy ngân hàng.",
+    "bankLoadFailed": "Không tải được danh sách ngân hàng. Hãy tải lại trang.",
     "accountHolderHint": "Phải trùng với họ tên hoặc tên doanh nghiệp, như ngân hàng in.",
     "pickDate": "Chọn ngày",
     "saveDraft": "Lưu nháp",
@@ -357,7 +362,24 @@
       "previewAlt": "Giấy tờ đã tải lên",
       "wrongType": "Loại tệp này không được chấp nhận.",
       "tooBig": "Tệp lớn hơn 5 MB.",
-      "failed": "Tải lên thất bại. Vui lòng thử lại."
+      "failed": "Tải lên thất bại. Vui lòng thử lại.",
+      "dropHint": "Kéo tệp vào đây",
+      "savedFile": "Tệp đã tải lên",
+      "remove": "Xoá tệp"
     }
+  },
+  "AdminSignIn": {
+    "metaTitle": "Đăng nhập quản trị",
+    "title": "Trang quản trị",
+    "description": "Đăng nhập bằng tài khoản quản trị viên.",
+    "notAdmin": "Tài khoản này không có quyền quản trị."
+  },
+  "Admin": {
+    "metaTitle": "Quản trị",
+    "title": "Trang quản trị",
+    "signedInAs": "Đang đăng nhập: {name}",
+    "signOut": "Đăng xuất",
+    "forbidden": "Tài khoản này không có quyền quản trị.",
+    "switchAccount": "Đăng nhập bằng tài khoản khác"
   }
 }

@@ -42,9 +42,9 @@ export function toShopRequest(v: ShopValues): ShopRequest {
 }
 
 export const SELLER_TYPES = [
-  "INDIVIDUAL",
-  "HOUSEHOLD_BUSINESS",
   "COMPANY",
+  "HOUSEHOLD_BUSINESS",
+  "INDIVIDUAL",
 ] as const satisfies readonly SellerType[];
 
 export const isBusiness = (type: SellerType | undefined) =>
@@ -120,7 +120,7 @@ export function createKycSchema(
 }
 
 export const emptyKycForm: KycFormValues = {
-  sellerType: undefined,
+  sellerType: "COMPANY",
   legalName: "",
   idNumber: "",
   idIssueDate: undefined,
@@ -173,7 +173,7 @@ export function toKycRequest(v: KycFormValues): KycRequest {
     bank: {
       bankCode: str(v.bank.bankCode),
       accountNumber: str(v.bank.accountNumber),
-      accountHolder: str(v.bank.accountHolder),
+      accountHolder: str(v.bank.accountHolder)?.toUpperCase(),
     },
   };
 }

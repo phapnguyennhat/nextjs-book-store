@@ -12,6 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeftIcon, ArrowRightIcon, CircleAlertIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
+import { BankCombobox } from "@/components/shop/bank-combobox";
 import { DateField } from "@/components/shop/date-field";
 import { DocumentUpload } from "@/components/shop/document-upload";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -335,9 +336,7 @@ export function KycForm({
                   {text("business.taxCode", { inputMode: "numeric" }, t("taxCodeHint"))}
                 </div>
                 {text("business.registeredAddress")}
-                <div className="grid gap-5 sm:grid-cols-3">
-                  {doc("business.licenseKey", "BUSINESS_LICENSE")}
-                </div>
+                {doc("business.licenseKey", "BUSINESS_LICENSE")}
               </FieldGroup>
             </FieldSet>
           </div>
@@ -348,11 +347,41 @@ export function KycForm({
             <FieldLegend className={legend}>{t("sections.bank")}</FieldLegend>
             <FieldGroup>
               <div className="grid gap-5 sm:grid-cols-2">
-                {/* shortcut: free-text bank code; switch to a bank picker when payouts are wired */}
-                {text("bank.bankCode", { autoCapitalize: "characters" }, t("bankCodeHint"))}
+                <Controller
+                  name="bank.bankCode"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor={fieldId(field.name)}>
+                        {t("fields.bank.bankCode")}
+                      </FieldLabel>
+                      <BankCombobox
+                        id={fieldId(field.name)}
+                        value={field.value}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        invalid={fieldState.invalid}
+                        disabled={disabled}
+                        describedBy={`${fieldId(field.name)}-hint`}
+                      />
+                      {fieldState.invalid ? (
+                        <FieldError errors={[fieldState.error]} />
+                      ) : (
+                        <FieldDescription id={`${fieldId(field.name)}-hint`}>
+                          {t("bankCodeHint")}
+                        </FieldDescription>
+                      )}
+                    </Field>
+                  )}
+                />
                 {text("bank.accountNumber", { inputMode: "numeric" })}
               </div>
-              {text("bank.accountHolder", { autoCapitalize: "characters" }, t("accountHolderHint"))}
+              {/* CSS uppercase, not a per-keystroke rewrite: rewriting the value breaks Vietnamese IME composition and jumps the caret */}
+              {text(
+                "bank.accountHolder",
+                { autoCapitalize: "characters", className: "uppercase placeholder:normal-case" },
+                t("accountHolderHint"),
+              )}
             </FieldGroup>
           </FieldSet>
         </div>
