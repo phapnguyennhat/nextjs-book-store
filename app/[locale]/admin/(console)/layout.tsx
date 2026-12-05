@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
-import { AdminShell } from "@/components/admin/admin-shell";
 import type { routing } from "@/i18n/routing";
+
+import { AdminShell } from "./components/admin-shell";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 

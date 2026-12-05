@@ -5,15 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useLocale } from "next-intl";
 
 import { me, type User } from "@/lib/api/auth";
-
-/** undefined while loading, null when signed out. */
-type Session = {
-  user: User | null | undefined;
-  /** Sign-in, sign-up and sign-out report the new user here so the persistent header updates at once. */
-  setUser: (user: User | null) => void;
-};
-
-const SessionContext = React.createContext<Session | null>(null);
+import { SessionContext } from "@/lib/session-context";
 
 /**
  * Who is signed in, read once in the browser from /api/auth/me. Not done on the server: the access cookie
@@ -49,11 +41,4 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   return (
     <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
   );
-}
-
-export function useSession() {
-  const session = React.useContext(SessionContext);
-  if (!session)
-    throw new Error("useSession must be used inside <SessionProvider>");
-  return session;
 }

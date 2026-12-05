@@ -1,9 +1,9 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { VerifyEmail } from "@/components/auth/verify-email";
 import type { routing } from "@/i18n/routing";
+
+import { VerifyEmail } from "./components/verify-email";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -25,10 +25,5 @@ export default async function VerifyEmailPage({
   const { locale } = await params;
   setRequestLocale(locale as Locale);
 
-  // The token lives in ?token=, read on the client; Suspense keeps the rest of the page static.
-  return (
-    <Suspense>
-      <VerifyEmail />
-    </Suspense>
-  );
+  return <VerifyEmail />;
 }

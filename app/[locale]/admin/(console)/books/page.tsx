@@ -1,9 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
-import {
-  AdminPlaceholder,
-  adminMetadata,
-} from "@/components/admin/admin-placeholder";
+import { AdminPlaceholder } from "@/components/admin/admin-placeholder";
+import { adminMetadata } from "@/lib/admin-metadata";
 import type { routing } from "@/i18n/routing";
 
 export const generateMetadata = adminMetadata("books");

@@ -1,10 +1,11 @@
-import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 
-import { adminMetadata } from "@/components/admin/admin-placeholder";
-import { AdminShops } from "@/components/admin/admin-shops";
-import { Spinner } from "@/components/ui/spinner";
 import type { routing } from "@/i18n/routing";
+import { adminMetadata } from "@/lib/admin-metadata";
+
+import { ShopsHeader } from "./components/shops-header";
+import { ShopSummaryCards } from "./components/shop-summary-cards";
+import { ShopTable } from "./components/shop-table";
 
 export const generateMetadata = adminMetadata("shops");
 
@@ -14,10 +15,11 @@ export default async function AdminShopsPage({
   const { locale } = await params;
   setRequestLocale(locale as (typeof routing.locales)[number]);
 
-  // AdminShops reads the URL's search params, which only exist in the browser: the page prerenders this fallback.
   return (
-    <Suspense fallback={<Spinner className="mx-auto mt-16 size-6" />}>
-      <AdminShops />
-    </Suspense>
+    <>
+      <ShopsHeader />
+      <ShopSummaryCards />
+      <ShopTable />
+    </>
   );
 }

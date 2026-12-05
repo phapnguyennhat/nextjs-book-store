@@ -1,9 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { StampSheet } from "@/components/auth/stamp-sheet";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import type { routing } from "@/i18n/routing";
+
+import { StampSheet } from "./components/stamp-sheet";
 
 export default async function AuthLayout({
   children,
