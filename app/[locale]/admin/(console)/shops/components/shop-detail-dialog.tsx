@@ -4,8 +4,6 @@ import * as React from "react";
 import { CircleAlertIcon, ExternalLinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { errorText } from "@/components/admin/shop-action-dialog";
-import { useShopKyc } from "@/components/admin/shop-queries";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -15,17 +13,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
-import type { ReviewedStatus, ShopRow } from "@/lib/api/admin";
+import type { ShopRow } from "@/lib/api/admin";
 import type { DocumentType } from "@/lib/api/shop";
 import { formatDate } from "@/lib/date";
 
-export const STATUS_BADGE = {
-  PENDING: "outline",
-  APPROVED: "default",
-  REJECTED: "destructive",
-} as const satisfies Record<ReviewedStatus, string>;
+import { useShopKyc } from "../hooks/use-shop-queries";
+import { errorText } from "../lib/error-text";
+import { STATUS_BADGE } from "../lib/status-badge";
+import { DetailItem } from "./detail-item";
+import { DetailSection } from "./detail-section";
 
 const DOCUMENT_LABEL = {
   ID_FRONT: "idFrontKey",
@@ -103,73 +100,76 @@ export function ShopDetailDialog({
               </Alert>
             )}
 
-            <Section title={tk("sections.identity")}>
-              <Item label={tk("fields.legalName")} value={kyc.legalName} />
-              <Item label={tk("fields.idNumber")} value={kyc.idNumber} />
-              <Item
+            <DetailSection title={tk("sections.identity")}>
+              <DetailItem
+                label={tk("fields.legalName")}
+                value={kyc.legalName}
+              />
+              <DetailItem label={tk("fields.idNumber")} value={kyc.idNumber} />
+              <DetailItem
                 label={tk("fields.idIssueDate")}
                 value={date(kyc.idIssueDate)}
               />
-              <Item
+              <DetailItem
                 label={tk("fields.idIssuePlace")}
                 value={kyc.idIssuePlace}
               />
-              <Item
+              <DetailItem
                 label={tk("fields.dateOfBirth")}
                 value={date(kyc.dateOfBirth)}
               />
-              <Item
+              <DetailItem
                 label={tk("fields.permanentAddress")}
                 value={kyc.permanentAddress}
               />
-            </Section>
+            </DetailSection>
 
             {kyc.business && (
-              <Section title={tk("sections.business")}>
-                <Item
+              <DetailSection title={tk("sections.business")}>
+                <DetailItem
                   label={tk("fields.business.businessName")}
                   value={kyc.business.businessName}
                 />
-                <Item
+                <DetailItem
                   label={tk("fields.business.registrationNumber")}
                   value={kyc.business.registrationNumber}
                 />
-                <Item
+                <DetailItem
                   label={tk("fields.business.registrationDate")}
                   value={date(kyc.business.registrationDate ?? null)}
                 />
-                <Item
+                <DetailItem
                   label={tk("fields.business.taxCode")}
                   value={kyc.business.taxCode}
                 />
-                <Item
+                <DetailItem
                   label={tk("fields.business.registeredAddress")}
                   value={kyc.business.registeredAddress}
                 />
-              </Section>
+              </DetailSection>
             )}
 
             {kyc.bank && (
-              <Section title={tk("sections.bank")}>
-                <Item
+              <DetailSection title={tk("sections.bank")}>
+                <DetailItem
                   label={tk("fields.bank.bankCode")}
                   value={kyc.bank.bankCode}
                 />
-                <Item
+                <DetailItem
                   label={tk("fields.bank.accountNumber")}
                   value={kyc.bank.accountNumber}
                 />
-                <Item
+                <DetailItem
                   label={tk("fields.bank.accountHolder")}
                   value={kyc.bank.accountHolder}
                 />
-              </Section>
+              </DetailSection>
             )}
 
-            <Section title={t("detail.documents")}>
+            <DetailSection title={t("detail.documents")}>
               {(Object.entries(kyc.documents) as [DocumentType, string][]).map(
                 ([type, url]) => (
-                  <Item
+                  <DetailItem
                     key={type}
                     label={tk(`fields.${DOCUMENT_LABEL[type]}`)}
                     value={
@@ -189,37 +189,10 @@ export function ShopDetailDialog({
                   />
                 ),
               )}
-            </Section>
+            </DetailSection>
           </div>
         )}
       </DialogContent>
     </Dialog>
-  );
-}
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="flex flex-col gap-2">
-      <Separator />
-      <h3 className="font-semibold">{title}</h3>
-      <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-1.5">
-        {children}
-      </dl>
-    </section>
-  );
-}
-
-function Item({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <>
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="break-words">{value ?? "–"}</dd>
-    </>
   );
 }

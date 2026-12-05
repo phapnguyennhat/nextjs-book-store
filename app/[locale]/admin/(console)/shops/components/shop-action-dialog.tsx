@@ -18,26 +18,12 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { useShopAction } from "@/components/admin/shop-queries";
-import type { ShopRow } from "@/lib/api/admin";
-import { ApiError } from "@/lib/api/client";
 
-export type ShopAction = {
-  type: "approve" | "reject" | "lock" | "unlock";
-  row: ShopRow;
-};
+import { useShopAction } from "../hooks/use-shop-queries";
+import { errorText } from "../lib/error-text";
+import type { ShopAction } from "../lib/shop-action";
 
 const REASON_MAX = 1000; // backend: @Size(max = 1000)
-
-/** The backend's translated detail when it sent one (e.g. "KYC is not waiting for review"), else a generic line. */
-export function errorText(
-  error: unknown,
-  te: (key: "network" | "unexpected") => string,
-) {
-  if (error instanceof ApiError)
-    return error.problem.detail ?? te("unexpected");
-  return te("network");
-}
 
 /** Confirmation for every state-changing shop action; a rejection also asks for the reason the seller will see. */
 export function ShopActionDialog({

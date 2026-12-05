@@ -32,7 +32,7 @@ import {
 
 type Status = "form" | "success" | "invalid" | "missing";
 
-export function ResetPassword() {
+export function ResetPasswordContent() {
   const t = useTranslations("ResetPassword");
   const tv = useTranslations("Validation");
   const te = useTranslations("Errors");

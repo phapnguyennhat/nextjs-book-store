@@ -32,7 +32,7 @@ function verifiedNow(): State {
 const tealLink =
   "font-semibold text-teal underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none";
 
-export function VerifyEmail() {
+export function VerifyEmailContent() {
   const t = useTranslations("VerifyEmail");
   const te = useTranslations("Errors");
   const locale = useLocale();
