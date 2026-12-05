@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import { StoreStamp } from "@/components/auth/stamp-sheet";
+import { StoreStamp } from "@/components/auth/store-stamp";
 import { Link } from "@/i18n/navigation";
 import { stores } from "@/lib/mock/catalog";
 import { cn } from "@/lib/utils";

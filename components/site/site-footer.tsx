@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { LogoMark } from "@/components/site/logo";
+import { LogoMark } from "@/components/site/logo-mark";
 import { Link } from "@/i18n/navigation";
 
 // Placeholder routes: these pages do not exist yet.

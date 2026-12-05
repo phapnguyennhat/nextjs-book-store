@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { AuthCard } from "@/components/auth/auth-card";
 import { ResendVerification } from "@/components/auth/resend-verification";
-import { Postmark } from "@/components/auth/stamp-sheet";
+import { Postmark } from "@/components/auth/postmark";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
