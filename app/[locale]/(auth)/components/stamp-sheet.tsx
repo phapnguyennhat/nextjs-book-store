@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { StoreStamp } from "@/components/auth/store-stamp";
+import { StoreStamp } from "@/components/site/store-stamp";
 
 // Illustrative stores only (labelled on screen); replace with real verified stores.
 const stores = [

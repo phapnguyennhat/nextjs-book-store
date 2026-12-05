@@ -11,8 +11,9 @@ import {
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
-import { categories } from "@/lib/mock/catalog";
 import { cn } from "@/lib/utils";
+
+import { categories } from "../lib/catalog";
 
 const icons = {
   feather: FeatherIcon,

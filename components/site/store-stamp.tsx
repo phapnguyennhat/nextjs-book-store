@@ -1,4 +1,4 @@
-import { Postmark } from "@/components/auth/postmark";
+import { Postmark } from "@/components/site/postmark";
 import { cn } from "@/lib/utils";
 
 // A store as a perforated stamp; the postmark lands only when the store is verified.

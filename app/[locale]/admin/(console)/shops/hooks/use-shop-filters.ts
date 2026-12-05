@@ -2,10 +2,10 @@
 
 import { useQueryStates } from "nuqs";
 
-import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import type { ShopSort } from "@/lib/api/admin";
 
 import { SEARCH_DELAY_MS, shopSearchParams } from "../lib/shop-search-params";
+import { useDebouncedValue } from "./use-debounced-value";
 
 /**
  * Search, status filter and sort, read from and written to the URL (?q=&status=&sort=&dir=), so a reload or a

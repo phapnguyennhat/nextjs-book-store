@@ -12,7 +12,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { pageItems } from "@/lib/pagination";
+
+import { pageItems } from "../lib/pagination";
 
 /**
  * Numbered pages (1-based) with previous/next. The page lives in component state, so each link's click only

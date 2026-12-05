@@ -7,7 +7,7 @@ import { CircleAlertIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { PasswordInput } from "@/components/auth/password-input";
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/hooks/use-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {

@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
 
-import { BookShelf } from "@/components/home/book-shelf";
-import { newArrivals, suggested } from "@/lib/mock/catalog";
 import { cn } from "@/lib/utils";
 
+import { newArrivals, suggested } from "../lib/catalog";
 import { gutter } from "../lib/gutter";
+import { BookShelf } from "./book-shelf";
 
 /** Suggested and new arrivals, on paper. */
 export async function HomeShelves() {

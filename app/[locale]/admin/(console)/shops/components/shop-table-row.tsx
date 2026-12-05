@@ -6,8 +6,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { ShopRow } from "@/lib/api/admin";
-import { formatDate } from "@/lib/date";
 
+import { formatDate } from "../lib/date";
 import type { ShopAction } from "../lib/shop-action";
 import { STATUS_BADGE } from "../lib/status-badge";
 import { ShopRowMenu } from "./shop-row-menu";

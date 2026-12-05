@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { AuthCard } from "@/components/auth/auth-card";
-import { useGuestOnly } from "@/components/auth/use-guest-only";
+import { useGuestOnly } from "@/hooks/use-guest-only";
 import { CheckEmail } from "@/components/auth/check-email";
 
 import { SignUpForm } from "./sign-up-form";

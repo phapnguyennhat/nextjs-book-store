@@ -1,11 +1,11 @@
 import { SearchIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { GenreStamps } from "@/components/home/genre-stamps";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { gutter } from "../lib/gutter";
+import { GenreStamps } from "./genre-stamps";
 
 /** Hero: the promise, a search, and the genre sheet. */
 export async function HomeHero() {

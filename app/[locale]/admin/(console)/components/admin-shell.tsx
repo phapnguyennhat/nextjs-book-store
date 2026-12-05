@@ -12,7 +12,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { AdminCentered } from "@/components/admin/admin-centered";
 import { AuthCard } from "@/components/auth/auth-card";
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/hooks/use-session";
 import { LogoMark } from "@/components/site/logo-mark";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";

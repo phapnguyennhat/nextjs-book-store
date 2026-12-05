@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/hooks/use-session";
 import { useRouter } from "@/i18n/navigation";
 import { safeNext } from "@/lib/safe-redirect";
 

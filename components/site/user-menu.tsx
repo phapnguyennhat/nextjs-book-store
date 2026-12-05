@@ -3,7 +3,7 @@
 import { LogOutIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/hooks/use-session";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,

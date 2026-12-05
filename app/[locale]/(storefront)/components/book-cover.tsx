@@ -1,5 +1,6 @@
-import type { Book } from "@/lib/mock/catalog";
 import { cn } from "@/lib/utils";
+
+import type { Book } from "../lib/catalog";
 
 // An authored typographic jacket: cloth colour, ink colour and one of four layouts.
 export function BookCover({ book }: { book: Book }) {

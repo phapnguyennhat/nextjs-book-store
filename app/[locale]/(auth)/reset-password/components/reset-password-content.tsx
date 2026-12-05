@@ -9,7 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { AuthCard } from "@/components/auth/auth-card";
 import { PasswordInput } from "@/components/auth/password-input";
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/hooks/use-session";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {

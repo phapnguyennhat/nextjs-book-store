@@ -1,9 +1,10 @@
 import { BadgeCheckIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
-import { BookCover } from "@/components/home/book-cover";
 import { Link } from "@/i18n/navigation";
-import { type Book, storeName } from "@/lib/mock/catalog";
+
+import { type Book, storeName } from "../lib/catalog";
+import { BookCover } from "./book-cover";
 
 /** A book on a shelf: mounted jacket, title, author, store and price. */
 export function BookCard({ book }: { book: Book }) {

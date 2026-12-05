@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
 
-import { StoreStamp } from "@/components/auth/store-stamp";
+import { StoreStamp } from "@/components/site/store-stamp";
 import { Link } from "@/i18n/navigation";
-import { stores } from "@/lib/mock/catalog";
 import { cn } from "@/lib/utils";
 
+import { stores } from "../lib/catalog";
 import { gutter } from "../lib/gutter";
 
 /** The stores themselves, each wearing its postmark. */

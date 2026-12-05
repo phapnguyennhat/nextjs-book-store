@@ -8,7 +8,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useCountUp } from "@/hooks/use-count-up";
+
+import { useCountUp } from "../hooks/use-count-up";
 
 /** Read-only total whose number counts up to each new value; null shows "–" while loading. */
 export function CountCard({

@@ -16,9 +16,9 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import type { ShopRow } from "@/lib/api/admin";
 import type { DocumentType } from "@/lib/api/shop";
-import { formatDate } from "@/lib/date";
 
 import { useShopKyc } from "../hooks/use-shop-queries";
+import { formatDate } from "../lib/date";
 import { errorText } from "../lib/error-text";
 import { STATUS_BADGE } from "../lib/status-badge";
 import { DetailItem } from "./detail-item";

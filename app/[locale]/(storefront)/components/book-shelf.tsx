@@ -1,9 +1,10 @@
 import { ArrowRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { BookCard } from "@/components/home/book-card";
 import { Link } from "@/i18n/navigation";
-import type { Book } from "@/lib/mock/catalog";
+
+import type { Book } from "../lib/catalog";
+import { BookCard } from "./book-card";
 
 export function BookShelf({
   id,

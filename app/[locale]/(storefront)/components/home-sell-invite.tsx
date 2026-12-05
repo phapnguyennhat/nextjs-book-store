@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import { StoreStamp } from "@/components/auth/store-stamp";
+import { StoreStamp } from "@/components/site/store-stamp";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";

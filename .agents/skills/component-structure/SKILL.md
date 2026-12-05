@@ -7,20 +7,24 @@ description: Use when creating, splitting or moving React components, writing or
 
 ## Core rule
 
-**One component per file. `page.tsx` only lists the page's sections. A component lives next to the only page that uses it, or in `components/` once two or more pages use it.**
+**One component per file. `page.tsx` only lists the page's sections. A component lives next to the only page (or layout) that uses it, or in `components/` once two or more use it.**
 
 ## Where each file goes
 
 | The component is… | File goes in | Example |
 |---|---|---|
 | A section or piece used by **one** page | `components/` folder next to that `page.tsx` | `app/[locale]/admin/(console)/shops/components/shop-table.tsx` |
+| Used only by **one layout** | `components/` folder next to that `layout.tsx` | `app/[locale]/admin/(console)/components/admin-shell.tsx` |
 | Used by **several** pages in one area | `components/<area>/` at the project root | `components/admin/admin-shell.tsx` |
+| Used across areas (e.g. auth pages and the storefront) | `components/site/` | `components/site/store-stamp.tsx` |
 | Used across the whole app | `components/` (or `components/site/`, `components/auth/`, …) | `components/site/logo.tsx` |
 | A shadcn primitive | `components/ui/` (added with the shadcn CLI) | `components/ui/table.tsx` |
 
 Moving rule: when a second page starts using a page-local component, move it up to `components/<area>/` in the same change and update both imports.
 
-Hooks, query hooks and helpers follow the same rule: used by one page → that page's folder (`shops/hooks/`, `shops/lib/`); shared → `hooks/` or `lib/`.
+Hooks, query hooks and helpers follow the same rule: used by one page → that page's folder (`shops/hooks/`, `shops/lib/`); shared → `hooks/` or `lib/`. A hook never lives in `components/`.
+
+API clients (`lib/api/*`) and validation schemas (`lib/validations/*`) stay in `lib/` whoever uses them: each module mirrors one backend resource.
 
 ## One component per file
 
@@ -28,6 +32,7 @@ Hooks, query hooks and helpers follow the same rule: used by one page → that p
 - Each file exports exactly one component, as a named export (`export function ShopTable`).
 - Small pieces get their own file too: a row menu, a sortable header, a count card, a pagination bar.
 - Non-component values the component needs (constants, types, parser maps) go in a `.ts` file next to it, not as a second export of the `.tsx` file.
+- A provider exports only the provider: its context goes in `lib/<name>-context.ts`, its hook in `hooks/use-<name>.ts` (e.g. `SessionProvider`, `SessionContext`, `useSession`).
 
 ## What page.tsx contains
 
