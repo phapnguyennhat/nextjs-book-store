@@ -44,7 +44,14 @@ export type ShopFilter = ReviewedStatus | "LOCKED";
 export const SHOP_FILTERS: ShopFilter[] = [...REVIEWED_STATUSES, "LOCKED"];
 
 /** Columns the backend sorts by; anything else it ignores. "status" sorts in workflow order, not A–Z. */
-export type ShopSortKey = "name" | "status" | "email" | "books" | "createdAt";
+export const SHOP_SORT_KEYS = [
+  "name",
+  "status",
+  "email",
+  "books",
+  "createdAt",
+] as const;
+export type ShopSortKey = (typeof SHOP_SORT_KEYS)[number];
 export type ShopSort = { key: ShopSortKey; dir: "asc" | "desc" };
 
 /**

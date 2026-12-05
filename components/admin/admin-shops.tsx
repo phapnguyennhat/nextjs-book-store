@@ -14,7 +14,8 @@ import {
   LockOpenIcon,
   SearchIcon,
 } from "lucide-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
+import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 
 import {
   errorText,
@@ -74,21 +75,29 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  listShops,
   SHOP_FILTERS,
-  shopCounts,
-  type Page,
+  SHOP_SORT_KEYS,
   type ShopFilter,
   type ShopRow,
   type ShopSort,
   type ShopSortKey,
 } from "@/lib/api/admin";
+import { useShopCounts, useShopList } from "@/components/admin/shop-queries";
 import { useCountUp } from "@/hooks/use-count-up";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { formatDate } from "@/lib/date";
 import { pageItems } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 10;
+
+/** URL query parameters of this page. Unknown values (e.g. ?status=foo) parse to null, i.e. no filter. */
+const shopSearchParams = {
+  q: parseAsString.withDefault(""),
+  status: parseAsStringLiteral(SHOP_FILTERS),
+  sort: parseAsStringLiteral(SHOP_SORT_KEYS),
+  dir: parseAsStringLiteral(["asc", "desc"] as const).withDefault("asc"),
+};
 const SEARCH_MAX = 100; // backend: @Size(max = 100)
 const SEARCH_DELAY_MS = 300;
 
@@ -96,58 +105,36 @@ const SEARCH_DELAY_MS = 300;
 export function AdminShops() {
   const t = useTranslations("AdminShops");
   const te = useTranslations("Errors");
-  const locale = useLocale();
   const format = useFormatter();
 
-  const [filter, setFilter] = React.useState<ShopFilter | null>(null);
-  const [search, setSearch] = React.useState(""); // what is typed
-  const [query, setQuery] = React.useState(""); // what was searched, once typing pauses
-  const [sort, setSort] = React.useState<ShopSort | null>(null);
+  // Search, status filter and sort live in the URL (?q=&status=&sort=&dir=), so a reload or a shared link keeps them.
+  const [params, setParams] = useQueryStates(shopSearchParams);
+  const filter = params.status;
+  // The box shows the URL's text as typed; the API is asked once typing pauses.
+  const query = useDebouncedValue(params.q, SEARCH_DELAY_MS).trim();
+  const sort: ShopSort | null = params.sort
+    ? { key: params.sort, dir: params.dir }
+    : null;
   const [pageNumber, setPageNumber] = React.useState(0);
-  const [counts, setCounts] = React.useState<Record<ShopFilter, number> | null>(
-    null,
-  );
-  const [page, setPage] = React.useState<Page<ShopRow> | null>(null);
-  const [loadError, setLoadError] = React.useState<string | null>(null);
-  // Bumped after every successful action so counts and the current page reload.
-  const [version, setVersion] = React.useState(0);
   const [action, setAction] = React.useState<ShopAction | null>(null);
   const [detail, setDetail] = React.useState<ShopRow | null>(null);
 
-  React.useEffect(() => {
-    let cancelled = false;
-    Promise.all([
-      listShops(filter, query, sort, pageNumber, PAGE_SIZE, locale),
-      shopCounts(locale),
-    ]).then(
-      ([p, c]) => {
-        if (cancelled) return;
-        setPage(p);
-        setCounts(c);
-        setLoadError(null);
-      },
-      (error) => {
-        if (!cancelled) setLoadError(errorText(error, te));
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [filter, query, sort, pageNumber, version, locale, te]);
+  // Separate cache entries: sorting, paging or searching refetches only the list, never the counts.
+  const countsQuery = useShopCounts();
+  const listQuery = useShopList({
+    filter,
+    q: query,
+    sort,
+    page: pageNumber,
+    size: PAGE_SIZE,
+  });
+  const counts = countsQuery.data;
+  const page = listQuery.data;
+  const failed = listQuery.error ?? countsQuery.error;
+  const loadError = failed ? errorText(failed, te) : null;
 
   const filterLabel = (f: ShopFilter) =>
     f === "LOCKED" ? t("locked") : t(`status.${f}`);
-
-  // Search once typing pauses, not on every keystroke.
-  React.useEffect(() => {
-    const next = search.trim();
-    if (next === query) return;
-    const id = setTimeout(() => {
-      setQuery(next);
-      setPageNumber(0);
-    }, SEARCH_DELAY_MS);
-    return () => clearTimeout(id);
-  }, [search, query]);
 
   const statusItems = [
     { value: "ALL", label: t("allStatuses") },
@@ -156,13 +143,13 @@ export function AdminShops() {
 
   // Each click moves one step: ascending → descending → back to the default order.
   function toggleSort(key: ShopSortKey) {
-    setSort((current) =>
-      current?.key !== key
+    const next: ShopSort | null =
+      sort?.key !== key
         ? { key, dir: "asc" }
-        : current.dir === "asc"
+        : sort.dir === "asc"
           ? { key, dir: "desc" }
-          : null,
-    );
+          : null;
+    void setParams({ sort: next?.key ?? null, dir: next?.dir ?? null });
     setPageNumber(0);
   }
 
@@ -208,9 +195,12 @@ export function AdminShops() {
           </InputGroupAddon>
           <InputGroupInput
             type="search"
-            value={search}
+            value={params.q}
             maxLength={SEARCH_MAX}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              void setParams({ q: e.target.value || null });
+              setPageNumber(0);
+            }}
             placeholder={t("searchPlaceholder")}
             aria-label={t("search")}
           />
@@ -219,7 +209,9 @@ export function AdminShops() {
           items={statusItems}
           value={filter ?? "ALL"}
           onValueChange={(value) => {
-            setFilter(value === "ALL" ? null : (value as ShopFilter));
+            void setParams({
+              status: value === "ALL" ? null : (value as ShopFilter),
+            });
             setPageNumber(0);
           }}
         >
@@ -241,7 +233,14 @@ export function AdminShops() {
         </Select>
       </div>
 
-      <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+      <div
+        aria-busy={listQuery.isFetching}
+        className={cn(
+          "overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 transition-opacity",
+          // previous rows stay visible while the next sort/page/search loads
+          listQuery.isPlaceholderData && "opacity-60",
+        )}
+      >
         <Table>
           <TableHeader>
             <TableRow>
@@ -333,10 +332,7 @@ export function AdminShops() {
       <ShopActionDialog
         action={action}
         onClose={() => setAction(null)}
-        onDone={() => {
-          setAction(null);
-          setVersion((v) => v + 1);
-        }}
+        onDone={() => setAction(null)}
       />
       <ShopDetailDialog row={detail} onClose={() => setDetail(null)} />
     </div>

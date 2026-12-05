@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { CircleAlertIcon, ExternalLinkIcon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { errorText } from "@/components/admin/shop-action-dialog";
+import { useShopKyc } from "@/components/admin/shop-queries";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -16,8 +17,8 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
-import { shopKyc, type ReviewedStatus, type ShopRow } from "@/lib/api/admin";
-import type { DocumentType, Kyc } from "@/lib/api/shop";
+import type { ReviewedStatus, ShopRow } from "@/lib/api/admin";
+import type { DocumentType } from "@/lib/api/shop";
 import { formatDate } from "@/lib/date";
 
 export const STATUS_BADGE = {
@@ -44,29 +45,14 @@ export function ShopDetailDialog({
   const t = useTranslations("AdminShops");
   const tk = useTranslations("Kyc");
   const te = useTranslations("Errors");
-  const locale = useLocale();
-  const [kyc, setKyc] = React.useState<Kyc | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
-
   // Keep the last row while the dialog animates closed.
   const [shown, setShown] = React.useState(row);
-  if (row && row !== shown) {
-    setShown(row);
-    setKyc(null);
-    setError(null);
-  }
+  if (row && row !== shown) setShown(row);
 
-  React.useEffect(() => {
-    if (!row) return;
-    let cancelled = false;
-    shopKyc(row.shopId, locale).then(
-      (k) => !cancelled && setKyc(k),
-      (e) => !cancelled && setError(errorText(e, te)),
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [row, locale, te]);
+  // Fetches only while open; reopening the same shop within a minute reuses the cached KYC.
+  const kycQuery = useShopKyc(shown?.shopId, !!row);
+  const kyc = kycQuery.data;
+  const error = kycQuery.error ? errorText(kycQuery.error, te) : null;
 
   const date = (value: string | null) => (value ? formatDate(value) : "–");
 

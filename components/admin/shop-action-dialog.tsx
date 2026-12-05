@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CircleAlertIcon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -18,7 +18,8 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { reviewShop, setShopLocked, type ShopRow } from "@/lib/api/admin";
+import { useShopAction } from "@/components/admin/shop-queries";
+import type { ShopRow } from "@/lib/api/admin";
 import { ApiError } from "@/lib/api/client";
 
 export type ShopAction = {
@@ -50,11 +51,11 @@ export function ShopActionDialog({
 }) {
   const t = useTranslations("AdminShops");
   const te = useTranslations("Errors");
-  const locale = useLocale();
+  const mutation = useShopAction();
+  const busy = mutation.isPending;
   const [reason, setReason] = React.useState("");
   const [reasonError, setReasonError] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
-  const [busy, setBusy] = React.useState(false);
 
   // Keep the last action while the dialog animates closed, so its text doesn't blank out mid-fade.
   const [shown, setShown] = React.useState(action);
@@ -74,19 +75,16 @@ export function ShopActionDialog({
       if (trimmed.length > REASON_MAX)
         return setReasonError(t("confirm.reasonTooLong", { max: REASON_MAX }));
     }
-    setBusy(true);
     setError(null);
     try {
-      if (type === "approve")
-        await reviewShop(row.shopId, "APPROVED", undefined, locale);
-      else if (type === "reject")
-        await reviewShop(row.shopId, "REJECTED", reason.trim(), locale);
-      else await setShopLocked(row.shopId, type === "lock", locale);
+      await mutation.mutateAsync(
+        type === "reject"
+          ? { type, shopId: row.shopId, reason: reason.trim() }
+          : { type, shopId: row.shopId },
+      );
       onDone();
     } catch (e) {
       setError(errorText(e, te));
-    } finally {
-      setBusy(false);
     }
   }
 
