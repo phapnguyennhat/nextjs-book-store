@@ -42,7 +42,9 @@ export function DocumentUpload({
   const locale = useLocale();
   const format = useFormatter();
   const accepted =
-    type === "BUSINESS_LICENSE" ? [...IMAGE_TYPES, "application/pdf"] : IMAGE_TYPES;
+    type === "BUSINESS_LICENSE"
+      ? [...IMAGE_TYPES, "application/pdf"]
+      : IMAGE_TYPES;
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [local, setLocal] = React.useState<{
@@ -90,7 +92,8 @@ export function DocumentUpload({
     }
   }
 
-  const preview = local ?? (value && savedUrl ? { url: savedUrl, pdf: false } : null);
+  const preview =
+    local ?? (value && savedUrl ? { url: savedUrl, pdf: false } : null);
 
   return (
     <div className="flex flex-col gap-2">
@@ -130,9 +133,15 @@ export function DocumentUpload({
             onError={() => setLocal((l) => l ?? { url: "", pdf: true })}
           />
         ) : preview?.pdf || value ? (
-          <FileTextIcon aria-hidden="true" className="size-8 text-muted-foreground" />
+          <FileTextIcon
+            aria-hidden="true"
+            className="size-8 text-muted-foreground"
+          />
         ) : (
-          <ImageIcon aria-hidden="true" className="size-8 text-muted-foreground" />
+          <ImageIcon
+            aria-hidden="true"
+            className="size-8 text-muted-foreground"
+          />
         )}
       </div>
       <label
@@ -156,12 +165,19 @@ export function DocumentUpload({
           }}
           className="sr-only"
         />
-        {busy ? <Spinner data-icon="inline-start" /> : <UploadIcon data-icon="inline-start" />}
+        {busy ? (
+          <Spinner data-icon="inline-start" />
+        ) : (
+          <UploadIcon data-icon="inline-start" />
+        )}
         {busy ? t("uploading") : value ? t("replace") : t("choose")}
       </label>
       {compact && value && (
         <div className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm">
-          <FileTextIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <FileTextIcon
+            aria-hidden="true"
+            className="size-4 shrink-0 text-muted-foreground"
+          />
           <div className="flex min-w-0 flex-1 flex-col">
             {preview?.url ? (
               <a
@@ -178,9 +194,12 @@ export function DocumentUpload({
             {/* Only known for a file picked this session; the saved document comes back as a bare link. */}
             {local?.size !== undefined && (
               <span className="text-xs text-muted-foreground">
-                {format.number(local.size / 1024 ** (local.size < 1024 ** 2 ? 1 : 2), {
-                  maximumFractionDigits: 1,
-                })}{" "}
+                {format.number(
+                  local.size / 1024 ** (local.size < 1024 ** 2 ? 1 : 2),
+                  {
+                    maximumFractionDigits: 1,
+                  },
+                )}{" "}
                 {local.size < 1024 ** 2 ? "KB" : "MB"}
               </span>
             )}

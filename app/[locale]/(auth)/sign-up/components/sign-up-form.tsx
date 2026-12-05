@@ -3,15 +3,12 @@
 import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { subYears } from "date-fns";
-import { enUS, vi } from "react-day-picker/locale";
 import { CalendarIcon, CircleAlertIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { PasswordInput } from "@/components/auth/password-input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
@@ -44,10 +41,10 @@ import {
   type SignUpValues,
 } from "@/lib/validations/auth";
 
+import { DobCalendar } from "./dob-calendar";
+
 const linkClass =
   "font-semibold text-teal underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none";
-
-const calendarLocales = { vi, en: enUS };
 
 export function SignUpForm({
   onSignedUp,
@@ -331,31 +328,5 @@ export function SignUpForm({
         </Button>
       </FieldGroup>
     </form>
-  );
-}
-
-// Mounted only while the popover is open, so "today" is read at interaction time, not at prerender.
-function DobCalendar({
-  value,
-  onSelect,
-}: {
-  value: Date | undefined;
-  onSelect: (date: Date | undefined) => void;
-}) {
-  const locale = useLocale();
-  const today = new Date();
-  return (
-    <Calendar
-      mode="single"
-      locale={calendarLocales[locale]}
-      className="[--cell-size:--spacing(9)]"
-      captionLayout="dropdown"
-      selected={value}
-      defaultMonth={value ?? subYears(today, 20)}
-      startMonth={new Date(1920, 0)}
-      endMonth={today}
-      disabled={{ after: today }}
-      onSelect={onSelect}
-    />
   );
 }

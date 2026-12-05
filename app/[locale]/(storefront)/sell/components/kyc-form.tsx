@@ -12,9 +12,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeftIcon, ArrowRightIcon, CircleAlertIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
-import { BankCombobox } from "@/components/shop/bank-combobox";
-import { DateField } from "@/components/shop/date-field";
-import { DocumentUpload } from "@/components/shop/document-upload";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,6 +38,10 @@ import {
   toKycRequest,
   type KycFormValues,
 } from "@/lib/validations/shop";
+
+import { BankCombobox } from "./bank-combobox";
+import { DateField } from "./date-field";
+import { DocumentUpload } from "./document-upload";
 
 // Every leaf, so server field errors ("business.taxCode") can land on their inputs.
 const FIELDS = [
@@ -284,7 +285,9 @@ export function KycForm({
                             aria-invalid={fieldState.invalid}
                           />
                           <div className="flex flex-col gap-1">
-                            <FieldTitle>{t(`sellerTypes.${value}.title`)}</FieldTitle>
+                            <FieldTitle>
+                              {t(`sellerTypes.${value}.title`)}
+                            </FieldTitle>
                             <FieldDescription>
                               {t(`sellerTypes.${value}.body`)}
                             </FieldDescription>
@@ -293,7 +296,9 @@ export function KycForm({
                       </FieldLabel>
                     ))}
                   </RadioGroup>
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
                 </Field>
               )}
             />
@@ -303,9 +308,15 @@ export function KycForm({
         <div className={section}>
           <FieldSet>
             <FieldLegend className={legend}>
-              {t(isBusiness(sellerType) ? "sections.representative" : "sections.identity")}
+              {t(
+                isBusiness(sellerType)
+                  ? "sections.representative"
+                  : "sections.identity",
+              )}
             </FieldLegend>
-            <FieldDescription className="-mt-4">{t("identityLead")}</FieldDescription>
+            <FieldDescription className="-mt-4">
+              {t("identityLead")}
+            </FieldDescription>
             <FieldGroup>
               {text("legalName", { autoComplete: "name" })}
               <div className="grid gap-5 sm:grid-cols-2">
@@ -327,13 +338,21 @@ export function KycForm({
         {isBusiness(sellerType) && (
           <div className={section}>
             <FieldSet>
-              <FieldLegend className={legend}>{t("sections.business")}</FieldLegend>
+              <FieldLegend className={legend}>
+                {t("sections.business")}
+              </FieldLegend>
               <FieldGroup>
-                {text("business.businessName", { autoComplete: "organization" })}
+                {text("business.businessName", {
+                  autoComplete: "organization",
+                })}
                 <div className="grid gap-5 sm:grid-cols-2">
                   {text("business.registrationNumber")}
                   {date("business.registrationDate")}
-                  {text("business.taxCode", { inputMode: "numeric" }, t("taxCodeHint"))}
+                  {text(
+                    "business.taxCode",
+                    { inputMode: "numeric" },
+                    t("taxCodeHint"),
+                  )}
                 </div>
                 {text("business.registeredAddress")}
                 {doc("business.licenseKey", "BUSINESS_LICENSE")}
@@ -379,7 +398,10 @@ export function KycForm({
               {/* CSS uppercase, not a per-keystroke rewrite: rewriting the value breaks Vietnamese IME composition and jumps the caret */}
               {text(
                 "bank.accountHolder",
-                { autoCapitalize: "characters", className: "uppercase placeholder:normal-case" },
+                {
+                  autoCapitalize: "characters",
+                  className: "uppercase placeholder:normal-case",
+                },
                 t("accountHolderHint"),
               )}
             </FieldGroup>
@@ -394,14 +416,26 @@ export function KycForm({
         )}
 
         <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center">
-          <Button type="button" variant="outline" size="lg" disabled={disabled} onClick={onBack}>
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            disabled={disabled}
+            onClick={onBack}
+          >
             <ArrowLeftIcon data-icon="inline-start" />
             {t("back")}
           </Button>
-          <p aria-live="polite" className="text-sm text-muted-foreground sm:mr-auto">
+          <p
+            aria-live="polite"
+            className="text-sm text-muted-foreground sm:mr-auto"
+          >
             {savedAt &&
               t("savedAt", {
-                time: format.dateTime(savedAt, { hour: "2-digit", minute: "2-digit" }),
+                time: format.dateTime(savedAt, {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                }),
               })}
           </p>
           <Button

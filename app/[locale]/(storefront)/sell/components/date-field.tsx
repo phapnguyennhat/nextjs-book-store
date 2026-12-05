@@ -1,19 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { enUS, vi } from "react-day-picker/locale";
 import { CalendarIcon } from "lucide-react";
-import { useFormatter, useLocale } from "next-intl";
+import { useFormatter } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-const calendarLocales = { vi, en: enUS };
+import { PastCalendar } from "./past-calendar";
 
 /** Past-date picker (today allowed), same look as the sign-up date of birth. */
 export function DateField({
@@ -70,36 +68,5 @@ export function DateField({
         />
       </PopoverContent>
     </Popover>
-  );
-}
-
-// Mounted only while the popover is open, so "today" is read at interaction time, not at prerender.
-function PastCalendar({
-  value,
-  defaultYearsAgo,
-  onSelect,
-}: {
-  value: Date | undefined;
-  defaultYearsAgo: number;
-  onSelect: (date: Date | undefined) => void;
-}) {
-  const locale = useLocale();
-  const today = new Date();
-  return (
-    <Calendar
-      mode="single"
-      locale={calendarLocales[locale as "vi" | "en"]}
-      className="[--cell-size:--spacing(9)]"
-      captionLayout="dropdown"
-      selected={value}
-      defaultMonth={
-        value ??
-        new Date(today.getFullYear() - defaultYearsAgo, today.getMonth())
-      }
-      startMonth={new Date(1920, 0)}
-      endMonth={today}
-      disabled={{ after: today }}
-      onSelect={onSelect}
-    />
   );
 }

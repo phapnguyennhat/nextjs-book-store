@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { Sell } from "@/components/shop/sell";
 import type { routing } from "@/i18n/routing";
 
+import { Sell } from "./components/sell";
 import { SellIntro } from "./components/sell-intro";
 
 type Locale = (typeof routing.locales)[number];

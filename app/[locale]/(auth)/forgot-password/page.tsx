@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForgotPassword } from "@/components/auth/forgot-password";
 import type { routing } from "@/i18n/routing";
+
+import { ForgotPassword } from "./components/forgot-password";
 
 type Locale = (typeof routing.locales)[number];
 

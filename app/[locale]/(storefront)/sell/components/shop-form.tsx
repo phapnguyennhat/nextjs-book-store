@@ -79,7 +79,9 @@ export function ShopForm({
     setFormError(null);
     try {
       const body = toShopRequest(values);
-      onSaved(await (shop ? updateShop(body, locale) : createShop(body, locale)));
+      onSaved(
+        await (shop ? updateShop(body, locale) : createShop(body, locale)),
+      );
     } catch (error) {
       setFormError(
         applyApiError(
@@ -117,7 +119,9 @@ export function ShopForm({
               {...props}
               // Slugs are lowercase-only; fold as the user types instead of rejecting on submit.
               onChange={(e) =>
-                field.onChange(name === "slug" ? e.target.value.toLowerCase() : e)
+                field.onChange(
+                  name === "slug" ? e.target.value.toLowerCase() : e,
+                )
               }
               id={`shop-${name}`}
               aria-invalid={fieldState.invalid}
@@ -150,8 +154,16 @@ export function ShopForm({
         )}
         {text("description", {}, t("description.hint"))}
         <div className="grid gap-5 sm:grid-cols-2">
-          {text("phone", { type: "tel", inputMode: "tel", autoComplete: "tel" })}
-          {text("email", { type: "email", inputMode: "email", autoComplete: "email" })}
+          {text("phone", {
+            type: "tel",
+            inputMode: "tel",
+            autoComplete: "tel",
+          })}
+          {text("email", {
+            type: "email",
+            inputMode: "email",
+            autoComplete: "email",
+          })}
         </div>
         {text("pickupAddress", { autoComplete: "street-address" })}
         <div className="flex flex-col sm:flex-row sm:items-center">
@@ -161,7 +173,9 @@ export function ShopForm({
             className="sm:ml-auto"
             disabled={form.formState.isSubmitting}
           >
-            {form.formState.isSubmitting && <Spinner data-icon="inline-start" />}
+            {form.formState.isSubmitting && (
+              <Spinner data-icon="inline-start" />
+            )}
             {t(shop ? "save" : "submit")}
             <ArrowRightIcon data-icon="inline-end" />
           </Button>

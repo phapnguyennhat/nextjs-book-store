@@ -62,22 +62,32 @@ export function BankCombobox({
       <ComboboxInput
         id={id}
         className="w-full"
-        placeholder={t(banks ? "bankSearch" : failed ? "bankLoadFailed" : "bankLoading")}
+        placeholder={t(
+          banks ? "bankSearch" : failed ? "bankLoadFailed" : "bankLoading",
+        )}
         disabled={disabled || (!banks && !failed)}
         onBlur={onBlur}
         aria-invalid={invalid}
         aria-describedby={describedBy}
       />
       <ComboboxContent>
-        <ComboboxEmpty>{failed ? t("bankLoadFailed") : t("bankNone")}</ComboboxEmpty>
+        <ComboboxEmpty>
+          {failed ? t("bankLoadFailed") : t("bankNone")}
+        </ComboboxEmpty>
         <ComboboxList>
           {(b: Bank) => (
             <ComboboxItem key={b.code} value={b}>
               {/* eslint-disable-next-line @next/next/no-img-element -- tiny remote logos, no need for next/image config */}
-              <img src={b.logo} alt="" className="h-5 w-10 shrink-0 object-contain" />
+              <img
+                src={b.logo}
+                alt=""
+                className="h-5 w-10 shrink-0 object-contain"
+              />
               <span className="flex min-w-0 flex-col">
                 <span className="font-medium">{b.shortName}</span>
-                <span className="truncate text-xs text-muted-foreground">{b.name}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {b.name}
+                </span>
               </span>
             </ComboboxItem>
           )}
