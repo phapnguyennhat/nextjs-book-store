@@ -375,11 +375,84 @@
     "notAdmin": "Tài khoản này không có quyền quản trị."
   },
   "Admin": {
-    "metaTitle": "Quản trị",
     "title": "Trang quản trị",
-    "signedInAs": "Đang đăng nhập: {name}",
     "signOut": "Đăng xuất",
     "forbidden": "Tài khoản này không có quyền quản trị.",
-    "switchAccount": "Đăng nhập bằng tài khoản khác"
+    "switchAccount": "Đăng nhập bằng tài khoản khác",
+    "nav": {
+      "label": "Mục quản trị",
+      "dashboard": "Tổng quan",
+      "shops": "Cửa hàng",
+      "books": "Sách",
+      "settings": "Cài đặt"
+    },
+    "comingSoon": "Mục này sẽ sớm ra mắt."
+  },
+  "AdminShops": {
+    "title": "Cửa hàng",
+    "description": "Duyệt xác minh người bán và quản lý quyền hoạt động của cửa hàng.",
+    "status": {
+      "PENDING": "Chờ duyệt",
+      "APPROVED": "Đã duyệt",
+      "REJECTED": "Từ chối"
+    },
+    "locked": "Đã khóa",
+    "columns": {
+      "index": "STT",
+      "name": "Tên",
+      "status": "Trạng thái",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "books": "Số sách",
+      "createdAt": "Ngày tạo",
+      "actions": "Thao tác"
+    },
+    "empty": "Chưa có cửa hàng nào.",
+    "previous": "Trước",
+    "next": "Sau",
+    "actionsFor": "Thao tác cho {name}",
+    "actions": {
+      "detail": "Chi tiết",
+      "approve": "Duyệt",
+      "reject": "Từ chối",
+      "lock": "Khóa",
+      "unlock": "Mở khóa"
+    },
+    "confirm": {
+      "cancel": "Hủy",
+      "reason": "Lý do từ chối",
+      "reasonPlaceholder": "Cho người bán biết cần sửa gì, ví dụ: ảnh CCCD bị mờ.",
+      "reasonRequired": "Nhập lý do. Người bán sẽ thấy lý do này.",
+      "reasonTooLong": "Lý do tối đa {max} ký tự.",
+      "approve": {
+        "title": "Duyệt cửa hàng này?",
+        "body": "{name} sẽ được xác minh và hiển thị trên cửa hàng."
+      },
+      "reject": {
+        "title": "Từ chối cửa hàng này?",
+        "body": "{name} sẽ được yêu cầu sửa thông tin và gửi lại."
+      },
+      "lock": {
+        "title": "Khóa cửa hàng này?",
+        "body": "{name} sẽ bị ẩn khỏi cửa hàng cho đến khi bạn mở khóa."
+      },
+      "unlock": {
+        "title": "Mở khóa cửa hàng này?",
+        "body": "{name} sẽ hiển thị lại trên cửa hàng nếu đã được duyệt xác minh."
+      }
+    },
+    "detail": {
+      "submittedAt": "Gửi ngày {date}",
+      "rejectionReason": "Lý do từ chối",
+      "documents": "Giấy tờ",
+      "open": "Mở"
+    },
+    "pagination": "Phân trang cửa hàng",
+    "goToPage": "Trang {page}",
+    "search": "Tìm cửa hàng",
+    "searchPlaceholder": "Tìm theo tên, email hoặc số điện thoại",
+    "statusFilter": "Lọc theo trạng thái",
+    "allStatuses": "Tất cả trạng thái",
+    "noMatch": "Không có cửa hàng nào khớp với tìm kiếm hoặc bộ lọc."
   }
 }

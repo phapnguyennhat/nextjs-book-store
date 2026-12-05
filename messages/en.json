@@ -375,11 +375,84 @@
     "notAdmin": "This account doesn’t have admin access."
   },
   "Admin": {
-    "metaTitle": "Admin",
     "title": "Admin console",
-    "signedInAs": "Signed in as {name}",
     "signOut": "Sign out",
     "forbidden": "This account doesn’t have admin access.",
-    "switchAccount": "Sign in with another account"
+    "switchAccount": "Sign in with another account",
+    "nav": {
+      "label": "Admin sections",
+      "dashboard": "Dashboard",
+      "shops": "Shops",
+      "books": "Books",
+      "settings": "Settings"
+    },
+    "comingSoon": "This section is coming soon."
+  },
+  "AdminShops": {
+    "title": "Shops",
+    "description": "Review seller verification and manage shop access.",
+    "status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "locked": "Locked",
+    "columns": {
+      "index": "No.",
+      "name": "Name",
+      "status": "Status",
+      "email": "Email",
+      "phone": "Phone number",
+      "books": "Books",
+      "createdAt": "Created at",
+      "actions": "Actions"
+    },
+    "empty": "No shops here yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "actionsFor": "Actions for {name}",
+    "actions": {
+      "detail": "Details",
+      "approve": "Approve",
+      "reject": "Reject",
+      "lock": "Lock",
+      "unlock": "Unlock"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "reason": "Reason for rejection",
+      "reasonPlaceholder": "Tell the seller what to fix, e.g. the ID photo is blurry.",
+      "reasonRequired": "Enter a reason. The seller will see it.",
+      "reasonTooLong": "Keep the reason under {max} characters.",
+      "approve": {
+        "title": "Approve this shop?",
+        "body": "{name} will be verified and become visible on the storefront."
+      },
+      "reject": {
+        "title": "Reject this shop?",
+        "body": "{name} will be asked to fix their details and submit again."
+      },
+      "lock": {
+        "title": "Lock this shop?",
+        "body": "{name} will be hidden from the storefront until you unlock it."
+      },
+      "unlock": {
+        "title": "Unlock this shop?",
+        "body": "{name} will be visible on the storefront again, if its verification is approved."
+      }
+    },
+    "detail": {
+      "submittedAt": "Submitted {date}",
+      "rejectionReason": "Rejection reason",
+      "documents": "Documents",
+      "open": "Open"
+    },
+    "pagination": "Shop pages",
+    "goToPage": "Page {page}",
+    "search": "Search shops",
+    "searchPlaceholder": "Search by name, email or phone",
+    "statusFilter": "Filter by status",
+    "allStatuses": "All statuses",
+    "noMatch": "No shops match your search or filter."
   }
 }
