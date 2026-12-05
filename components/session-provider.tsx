@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useLocale } from "next-intl";
 
 import { me, type User } from "@/lib/api/auth";
@@ -33,6 +34,16 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       cancelled = true;
     };
   }, [locale]); // later changes arrive through setUser
+
+  // Cached API data belongs to whoever fetched it: drop it when the account changes (sign-out, or another sign-in).
+  const queryClient = useQueryClient();
+  const accountId = user === undefined ? undefined : (user?.id ?? null);
+  const previousAccount = React.useRef(accountId);
+  React.useEffect(() => {
+    const previous = previousAccount.current;
+    previousAccount.current = accountId;
+    if (previous !== undefined && previous !== accountId) queryClient.clear();
+  }, [accountId, queryClient]);
 
   const value = React.useMemo(() => ({ user, setUser }), [user]);
   return (
