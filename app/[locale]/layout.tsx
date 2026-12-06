@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -47,15 +48,19 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className={`${beVietnamPro.variable} h-full antialiased`}
+      // next-themes sets the theme class on <html> before hydration; this silences the expected mismatch.
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>
-          <NuqsAdapter>
-            <QueryProvider>
-              <SessionProvider>{children}</SessionProvider>
-            </QueryProvider>
-          </NuqsAdapter>
-        </NextIntlClientProvider>
+        <ThemeProvider attribute="class" disableTransitionOnChange>
+          <NextIntlClientProvider>
+            <NuqsAdapter>
+              <QueryProvider>
+                <SessionProvider>{children}</SessionProvider>
+              </QueryProvider>
+            </NuqsAdapter>
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

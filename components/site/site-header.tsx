@@ -1,9 +1,10 @@
-import { ShoppingBagIcon, StoreIcon } from "lucide-react";
+import { ShoppingBagIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { HeaderSearch } from "@/components/site/header-search";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { Logo } from "@/components/site/logo";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 import { UserMenu } from "@/components/site/user-menu";
 import { Link } from "@/i18n/navigation";
 
@@ -26,10 +27,6 @@ export function SiteHeader() {
             aria-label={t("mainNav")}
             className="flex items-center gap-1 text-sm"
           >
-            <Link href="/sell" className={`hidden sm:flex ${navLink}`}>
-              <StoreIcon aria-hidden="true" className="size-4" />
-              {t("sell")}
-            </Link>
             <Link href="/cart" className={navLink}>
               <ShoppingBagIcon aria-hidden="true" className="size-4" />
               {/* Below 400px the header cannot fit the label next to the account avatar; keep it for screen readers. */}
@@ -38,6 +35,7 @@ export function SiteHeader() {
               </span>
             </Link>
           </nav>
+          <ThemeToggle className="text-night-ink hover:text-moon focus-visible:ring-gold/60" />
           <LocaleSwitcher />
           <UserMenu />
         </div>

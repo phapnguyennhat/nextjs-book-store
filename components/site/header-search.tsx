@@ -3,16 +3,12 @@
 import { SearchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { usePathname } from "@/i18n/navigation";
-
 /**
- * Header search box. Hidden on the home page, whose hero has its own search, so a view has one search.
+ * Header search box, on every page.
  * shortcut: plain GET to /search, wire to the catalog service when it exists.
  */
 export function HeaderSearch() {
   const t = useTranslations("Header");
-  const pathname = usePathname(); // without the locale prefix
-  if (pathname === "/") return null;
 
   return (
     <form

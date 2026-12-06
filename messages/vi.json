@@ -7,11 +7,14 @@
     "searchLabel": "Tìm kiếm",
     "searchPlaceholder": "Tìm sách, tác giả, hiệu sách…",
     "mainNav": "Chính",
-    "sell": "Bán trên Thoth",
     "cart": "Giỏ hàng ({count})",
     "signIn": "Đăng nhập",
     "account": "Tài khoản",
+    "registerShop": "Đăng ký cửa hàng",
     "signOut": "Đăng xuất"
+  },
+  "ThemeToggle": {
+    "label": "Bật/tắt chế độ tối"
   },
   "LocaleSwitcher": {
     "label": "Ngôn ngữ",
@@ -375,6 +378,7 @@
     "notAdmin": "Tài khoản này không có quyền quản trị."
   },
   "Admin": {
+    "breadcrumb": "Đường dẫn",
     "title": "Trang quản trị",
     "signOut": "Đăng xuất",
     "forbidden": "Tài khoản này không có quyền quản trị.",

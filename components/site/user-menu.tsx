@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOutIcon } from "lucide-react";
+import { LogOutIcon, StoreIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useSession } from "@/hooks/use-session";
@@ -77,6 +77,13 @@ export function UserMenu() {
             </span>
             <span className="truncate font-normal">{user.email}</span>
           </DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem className="py-2" render={<Link href="/sell" />}>
+            <StoreIcon />
+            {t("registerShop")}
+          </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
