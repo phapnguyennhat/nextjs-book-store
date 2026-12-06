@@ -1,4 +1,4 @@
-import { api, ApiError, NetworkError } from "@/lib/api/client";
+import { api, putPresigned, type UploadUrl } from "@/lib/api/client";
 
 export type KycStatus =
   | "NOT_SUBMITTED"
@@ -67,13 +67,6 @@ export type Kyc = { [K in keyof KycRequest]-?: KycRequest[K] | null } & {
   rejectionReason: string | null;
 };
 
-type UploadUrl = {
-  key: string;
-  uploadUrl: string;
-  headers: Record<string, string>;
-  expiresAt: string;
-};
-
 /** 404 with code shop.not-found when the user has no shop yet. */
 export function myShop(locale: string) {
   return api<MyShop>("/api/my-shop", { locale });
@@ -109,27 +102,13 @@ export async function uploadDocument(
   file: File,
   locale: string,
 ) {
-  const { key, uploadUrl, headers } = await api<UploadUrl>(
-    "/api/my-shop/kyc/upload-urls",
-    {
-      method: "POST",
-      body: { type, contentType: file.type, size: file.size },
-      locale,
-    },
-  );
-  let res: Response;
-  try {
-    // Content-Length is signed too, but browsers forbid setting it: they derive it from the body (= file.size).
-    res = await fetch(uploadUrl, {
-      method: "PUT",
-      body: file,
-      headers: { "Content-Type": headers["Content-Type"] },
-    });
-  } catch {
-    throw new NetworkError();
-  }
-  if (!res.ok) throw new ApiError({ status: res.status }); // S3 answers XML, not a problem detail
-  return key;
+  const slot = await api<UploadUrl>("/api/my-shop/kyc/upload-urls", {
+    method: "POST",
+    body: { type, contentType: file.type, size: file.size },
+    locale,
+  });
+  await putPresigned(slot, file);
+  return slot.key;
 }
 
 /** Mirrors BankResponse (VietQR reference data). `code` is what KYC's bank.bankCode holds. */

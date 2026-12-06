@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 import { newArrivals, suggested } from "../lib/catalog";
 import { gutter } from "../lib/gutter";
 import { BookShelf } from "./book-shelf";
+import { HomeCategories } from "./home-categories";
 
-/** Suggested and new arrivals, on paper. */
+/** Suggested, the genre sheet, and new arrivals, on paper. */
 export async function HomeShelves() {
   const t = await getTranslations("Home");
 
@@ -21,6 +22,7 @@ export async function HomeShelves() {
         href="/books?sort=suggested"
         note={t("sampleNote")}
       />
+      <HomeCategories />
       <BookShelf
         id="new"
         title={t("newArrivals")}

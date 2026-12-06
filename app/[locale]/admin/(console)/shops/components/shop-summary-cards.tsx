@@ -8,7 +8,7 @@ import { SHOP_FILTERS } from "@/lib/api/admin";
 
 import { useFilterLabel } from "../hooks/use-filter-label";
 import { useShopCounts } from "../hooks/use-shop-queries";
-import { errorText } from "../lib/error-text";
+import { errorText } from "@/lib/api/error-text";
 import { CountCard } from "./count-card";
 
 /** Read-only totals per status plus locked shops. Its own cache entry, so table changes never refetch it. */

@@ -51,6 +51,22 @@ const NO_REFRESH = [
   "/api/auth/resend-verification",
 ];
 
+// Refresh tokens are single-use: requests that hit 401 together must share one refresh, or the
+// losers replay an already-spent token, get 401 and look signed out (e.g. right after a language switch).
+let refreshing: Promise<boolean> | null = null;
+function refreshSession() {
+  refreshing ??= fetch("/api/auth/refresh", {
+    method: "POST",
+    credentials: "same-origin",
+  })
+    .then(
+      (r) => r.ok,
+      () => false,
+    )
+    .finally(() => (refreshing = null));
+  return refreshing;
+}
+
 export async function api<T>(
   path: string,
   { method = "GET", body, locale, retried }: ApiOptions,
@@ -73,11 +89,7 @@ export async function api<T>(
 
   // Access cookie lives 15 minutes: on 401, rotate it with the refresh cookie once and replay the request.
   if (res.status === 401 && !retried && !NO_REFRESH.includes(path)) {
-    const refreshed = await fetch("/api/auth/refresh", {
-      method: "POST",
-      credentials: "same-origin",
-    }).catch(() => null);
-    if (refreshed?.ok)
+    if (await refreshSession())
       return api<T>(path, { method, body, locale, retried: true });
   }
 
@@ -93,4 +105,31 @@ export async function api<T>(
     throw new ApiError({ status: res.status });
   }
   throw new ApiError(problem);
+}
+
+/** An upload slot from a backend `upload-urls` endpoint: PUT the file to `uploadUrl`, then save `key`. */
+export type UploadUrl = {
+  key: string;
+  uploadUrl: string;
+  headers: Record<string, string>;
+  expiresAt: string;
+};
+
+/** PUTs a file straight to S3 through a presigned URL. */
+export async function putPresigned(
+  { uploadUrl, headers }: UploadUrl,
+  file: File,
+) {
+  let res: Response;
+  try {
+    // Content-Length is signed too, but browsers forbid setting it: they derive it from the body (= file.size).
+    res = await fetch(uploadUrl, {
+      method: "PUT",
+      body: file,
+      headers: { "Content-Type": headers["Content-Type"] },
+    });
+  } catch {
+    throw new NetworkError();
+  }
+  if (!res.ok) throw new ApiError({ status: res.status }); // S3 answers XML, not a problem detail
 }

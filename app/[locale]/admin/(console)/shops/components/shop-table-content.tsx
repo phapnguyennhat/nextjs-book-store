@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 import { useShopFilters } from "../hooks/use-shop-filters";
 import { useShopList } from "../hooks/use-shop-queries";
-import { errorText } from "../lib/error-text";
+import { errorText } from "@/lib/api/error-text";
 import type { ShopAction } from "../lib/shop-action";
 import { PAGE_SIZE } from "../lib/shop-search-params";
 import { ShopActionDialog } from "./shop-action-dialog";

@@ -1,4 +1,4 @@
-import { ApiError } from "@/lib/api/client";
+import { ApiError } from "./client";
 
 /** The backend's translated detail when it sent one (e.g. "KYC is not waiting for review"), else a generic line. */
 export function errorText(
