@@ -22,8 +22,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       )}
     >
       {/* Icons swap by CSS, so the server render already matches the stored theme. */}
-      <MoonIcon aria-hidden="true" className="size-4 dark:hidden" />
-      <SunIcon aria-hidden="true" className="hidden size-4 dark:block" />
+      <MoonIcon aria-hidden="true" className="size-5 dark:hidden" />
+      <SunIcon aria-hidden="true" className="hidden size-5 dark:block" />
     </button>
   );
 }
