@@ -51,6 +51,22 @@ const NO_REFRESH = [
   "/api/auth/resend-verification",
 ];
 
+// Refresh tokens are single-use: requests that hit 401 together must share one refresh, or the
+// losers replay an already-spent token, get 401 and look signed out (e.g. right after a language switch).
+let refreshing: Promise<boolean> | null = null;
+function refreshSession() {
+  refreshing ??= fetch("/api/auth/refresh", {
+    method: "POST",
+    credentials: "same-origin",
+  })
+    .then(
+      (r) => r.ok,
+      () => false,
+    )
+    .finally(() => (refreshing = null));
+  return refreshing;
+}
+
 export async function api<T>(
   path: string,
   { method = "GET", body, locale, retried }: ApiOptions,
@@ -73,11 +89,7 @@ export async function api<T>(
 
   // Access cookie lives 15 minutes: on 401, rotate it with the refresh cookie once and replay the request.
   if (res.status === 401 && !retried && !NO_REFRESH.includes(path)) {
-    const refreshed = await fetch("/api/auth/refresh", {
-      method: "POST",
-      credentials: "same-origin",
-    }).catch(() => null);
-    if (refreshed?.ok)
+    if (await refreshSession())
       return api<T>(path, { method, body, locale, retried: true });
   }
 
