@@ -6,9 +6,9 @@
   "Header": {
     "searchLabel": "Search",
     "searchPlaceholder": "Search books, authors, bookstores…",
-    "mainNav": "Main",
     "cart": "Cart ({count})",
     "signIn": "Sign in",
+    "signUp": "Sign up",
     "account": "Account",
     "registerShop": "Register a shop",
     "signOut": "Sign out"

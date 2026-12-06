@@ -1,10 +1,17 @@
 "use client";
 
+import { CheckIcon, LanguagesIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { headerIconButton } from "@/components/site/header-icon-button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { cn } from "@/lib/utils";
 
 export function LocaleSwitcher() {
   const t = useTranslations("LocaleSwitcher");
@@ -12,28 +19,31 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
 
   return (
-    <nav
-      aria-label={t("label")}
-      className="flex items-center rounded-md border border-night-line p-0.5 text-xs font-semibold"
-    >
-      {routing.locales.map((locale) => (
-        <Link
-          key={locale}
-          href={pathname}
-          locale={locale}
-          lang={locale}
-          aria-label={t(locale)}
-          aria-current={locale === active ? "true" : undefined}
-          className={cn(
-            "rounded px-2 py-1 uppercase transition-colors focus-visible:ring-3 focus-visible:ring-gold/60 focus-visible:outline-none",
-            locale === active
-              ? "bg-night-raised text-crescent"
-              : "text-night-ink hover:text-moon",
-          )}
-        >
-          {locale}
-        </Link>
-      ))}
-    </nav>
+    <DropdownMenu>
+      <DropdownMenuTrigger aria-label={t("label")} className={headerIconButton}>
+        <LanguagesIcon aria-hidden="true" className="size-5" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-44">
+        {routing.locales.map((locale) => (
+          <DropdownMenuItem
+            key={locale}
+            className="py-2"
+            render={
+              <Link
+                href={pathname}
+                locale={locale}
+                lang={locale}
+                aria-current={locale === active ? "true" : undefined}
+              />
+            }
+          >
+            {t(locale)}
+            {locale === active && (
+              <CheckIcon aria-hidden="true" className="ml-auto" />
+            )}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

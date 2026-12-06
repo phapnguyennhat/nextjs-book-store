@@ -18,10 +18,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { logout } from "@/lib/api/auth";
 import { initials } from "@/lib/initials";
 
-const navLink =
-  "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-night-ink transition-colors hover:text-moon focus-visible:ring-3 focus-visible:ring-gold/60 focus-visible:outline-none";
-
-/** Header account slot: avatar + full name when signed in, a sign-in link when not. */
+/** Header account slot: avatar + name when signed in, sign-in and sign-up links when not. */
 export function UserMenu() {
   const t = useTranslations("Header");
   const locale = useLocale();
@@ -31,18 +28,34 @@ export function UserMenu() {
   // Loading: hold the slot's size so the header doesn't jump when the user arrives.
   if (user === undefined) {
     return (
+      // Same box as the signed-in trigger: avatar circle + name bar (name hidden on phones).
       <span
         aria-hidden="true"
-        className="size-8 rounded-full bg-night-raised"
-      />
+        className="flex items-center gap-2.5 p-0.5 sm:pr-3"
+      >
+        <span className="size-8 animate-pulse rounded-full bg-night-raised" />
+        <span className="hidden h-4 w-24 animate-pulse rounded bg-night-raised sm:block" />
+      </span>
     );
   }
 
   if (user === null) {
     return (
-      <Link href="/sign-in" className={navLink}>
-        {t("signIn")}
-      </Link>
+      <div className="flex items-center gap-1">
+        <Link
+          href="/sign-in"
+          className="flex h-9 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-night-ink transition-colors outline-none hover:bg-night-raised hover:text-moon focus-visible:ring-3 focus-visible:ring-gold/60"
+        >
+          {t("signIn")}
+        </Link>
+        {/* Phones: no room beside the icons; the sign-in page links to sign-up. */}
+        <Link
+          href="/sign-up"
+          className="hidden h-9 items-center rounded-md bg-gold px-3 text-sm font-semibold whitespace-nowrap text-night transition-colors outline-none hover:bg-crescent focus-visible:ring-3 focus-visible:ring-gold/60 sm:flex"
+        >
+          {t("signUp")}
+        </Link>
+      </div>
     );
   }
 
@@ -58,13 +71,14 @@ export function UserMenu() {
       <DropdownMenuTrigger
         // Name included: the accessible name must contain the visible text (WCAG 2.5.3).
         aria-label={`${t("account")}: ${user.fullName}`}
-        className="flex max-w-56 items-center gap-2.5 rounded-full py-1 pr-1 pl-1 text-sm text-moon outline-none hover:bg-night-raised focus-visible:ring-3 focus-visible:ring-gold/60 data-[popup-open]:bg-night-raised sm:pr-3"
+        className="flex max-w-56 items-center gap-2.5 rounded-full p-0.5 text-sm text-moon outline-none hover:bg-night-raised focus-visible:ring-3 focus-visible:ring-gold/60 data-[popup-open]:bg-night-raised sm:pr-3"
       >
         <Avatar>
           <AvatarFallback className="bg-dusk text-xs font-bold text-crescent">
             {initials(user.fullName)}
           </AvatarFallback>
         </Avatar>
+        {/* Phones: avatar only, so the header row still fits. */}
         <span className="hidden truncate font-semibold sm:inline">
           {user.fullName}
         </span>

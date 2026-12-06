@@ -6,9 +6,9 @@
   "Header": {
     "searchLabel": "Tìm kiếm",
     "searchPlaceholder": "Tìm sách, tác giả, hiệu sách…",
-    "mainNav": "Chính",
     "cart": "Giỏ hàng ({count})",
     "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
     "account": "Tài khoản",
     "registerShop": "Đăng ký cửa hàng",
     "signOut": "Đăng xuất"

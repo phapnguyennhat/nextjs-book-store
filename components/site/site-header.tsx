@@ -1,15 +1,13 @@
 import { ShoppingBagIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { headerIconButton } from "@/components/site/header-icon-button";
 import { HeaderSearch } from "@/components/site/header-search";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { UserMenu } from "@/components/site/user-menu";
 import { Link } from "@/i18n/navigation";
-
-const navLink =
-  "flex items-center gap-2 rounded-md px-2 py-2 text-night-ink sm:px-3 transition-colors hover:text-moon focus-visible:ring-3 focus-visible:ring-gold/60 focus-visible:outline-none";
 
 export function SiteHeader() {
   const t = useTranslations("Header");
@@ -22,20 +20,15 @@ export function SiteHeader() {
 
         <HeaderSearch />
 
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
-          <nav
-            aria-label={t("mainNav")}
-            className="flex items-center gap-1 text-sm"
+        <div className="ml-auto flex items-center gap-1">
+          <Link
+            href="/cart"
+            aria-label={t("cart", { count: 0 })}
+            className={headerIconButton}
           >
-            <Link href="/cart" className={navLink}>
-              <ShoppingBagIcon aria-hidden="true" className="size-4" />
-              {/* Below 400px the header cannot fit the label next to the account avatar; keep it for screen readers. */}
-              <span className="whitespace-nowrap tabular-nums max-[399px]:sr-only">
-                {t("cart", { count: 0 })}
-              </span>
-            </Link>
-          </nav>
-          <ThemeToggle className="text-night-ink hover:text-moon focus-visible:ring-gold/60" />
+            <ShoppingBagIcon aria-hidden="true" className="size-5" />
+          </Link>
+          <ThemeToggle className={headerIconButton} />
           <LocaleSwitcher />
           <UserMenu />
         </div>
