@@ -123,7 +123,8 @@
     "sellerTypeRequired": "Vui lòng chọn hình thức bán hàng.",
     "idNumberFormat": "Số CCCD gồm đúng 12 chữ số.",
     "taxCodeFormat": "10 chữ số, hoặc 10 chữ số + “-” + 3 chữ số cho chi nhánh.",
-    "accountNumberFormat": "Gồm 6–20 chữ số, không có khoảng trắng."
+    "accountNumberFormat": "Gồm 6–20 chữ số, không có khoảng trắng.",
+    "imageRequired": "Vui lòng tải ảnh lên."
   },
   "Errors": {
     "network": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
@@ -235,7 +236,8 @@
     "sellCta": "Bắt đầu bán sách",
     "sellStampName": "Hiệu sách của bạn",
     "sellStampGenre": "Thể loại",
-    "sellStampCity": "Thành phố"
+    "sellStampCity": "Thành phố",
+    "bannerAlt": "Bốn hiệu sách nhỏ gửi sách theo những tuyến bưu điện, gom về một kiện hàng."
   },
   "Sell": {
     "metaTitle": "Bán hàng trên Thoth",
@@ -388,6 +390,7 @@
       "dashboard": "Tổng quan",
       "shops": "Cửa hàng",
       "books": "Sách",
+      "categories": "Danh mục",
       "settings": "Cài đặt"
     },
     "comingSoon": "Mục này sẽ sớm ra mắt."
@@ -458,5 +461,60 @@
     "statusFilter": "Lọc theo trạng thái",
     "allStatuses": "Tất cả trạng thái",
     "noMatch": "Không có cửa hàng nào khớp với tìm kiếm hoặc bộ lọc."
+  },
+  "AdminCategories": {
+    "title": "Danh mục",
+    "description": "Nhóm sách thành các danh mục để người mua dễ tìm.",
+    "add": "Thêm danh mục",
+    "columns": {
+      "order": "Thứ tự",
+      "index": "STT",
+      "image": "Ảnh",
+      "nameEn": "Tên tiếng Anh",
+      "nameVi": "Tên tiếng Việt",
+      "actions": "Thao tác"
+    },
+    "fallback": "Mặc định",
+    "fallbackHint": "Sách của danh mục bị xóa sẽ chuyển về đây. Không thể xóa danh mục này.",
+    "empty": "Chưa có danh mục nào.",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "editFor": "Sửa {name}",
+    "deleteFor": "Xóa {name}",
+    "form": {
+      "createTitle": "Thêm danh mục",
+      "editTitle": "Sửa danh mục",
+      "description": "Người mua thấy tên theo ngôn ngữ của họ.",
+      "nameEn": "Tên tiếng Anh",
+      "nameEnPlaceholder": "VD: Science fiction",
+      "nameVi": "Tên tiếng Việt",
+      "nameViPlaceholder": "VD: Khoa học viễn tưởng",
+      "image": "Ảnh bìa",
+      "imageHint": "JPEG, PNG hoặc WebP, tối đa 5 MB.",
+      "imageAlt": "Ảnh danh mục",
+      "choose": "Chọn ảnh",
+      "replace": "Đổi ảnh",
+      "uploading": "Đang tải lên…",
+      "wrongType": "Hãy dùng ảnh JPEG, PNG hoặc WebP.",
+      "tooBig": "Ảnh lớn hơn 5 MB.",
+      "uploadFailed": "Tải lên thất bại. Vui lòng thử lại.",
+      "cancel": "Hủy",
+      "create": "Tạo",
+      "save": "Lưu"
+    },
+    "confirmDelete": {
+      "title": "Xóa danh mục này?",
+      "body": "{name} sẽ bị xóa. Sách trong danh mục sẽ chuyển sang “{fallback}”.",
+      "cancel": "Hủy",
+      "confirm": "Xóa"
+    },
+    "reorder": {
+      "handle": "Sắp xếp lại {name}",
+      "instructions": "Nhấn dấu cách hoặc Enter để chọn danh mục. Dùng phím mũi tên lên/xuống để di chuyển, dấu cách hoặc Enter để thả, Esc để hủy.",
+      "picked": "Đã chọn {name}.",
+      "moved": "{name} đã chuyển đến vị trí {position}.",
+      "dropped": "Đã thả {name} ở vị trí {position}.",
+      "cancelled": "Đã hủy sắp xếp {name}."
+    }
   }
 }

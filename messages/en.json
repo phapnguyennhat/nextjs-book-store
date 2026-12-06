@@ -123,7 +123,8 @@
     "sellerTypeRequired": "Please choose how you sell.",
     "idNumberFormat": "The citizen ID number has exactly 12 digits.",
     "taxCodeFormat": "10 digits, or 10 digits + “-” + 3 digits for a branch.",
-    "accountNumberFormat": "Use 6–20 digits, no spaces."
+    "accountNumberFormat": "Use 6–20 digits, no spaces.",
+    "imageRequired": "Please upload an image."
   },
   "Errors": {
     "network": "Can’t reach the server. Check your connection and try again.",
@@ -235,7 +236,8 @@
     "sellCta": "Start selling",
     "sellStampName": "Your bookstore",
     "sellStampGenre": "Genre",
-    "sellStampCity": "City"
+    "sellStampCity": "City",
+    "bannerAlt": "Four little bookshops send their books along postal routes into one parcel."
   },
   "Sell": {
     "metaTitle": "Sell on Thoth",
@@ -388,6 +390,7 @@
       "dashboard": "Dashboard",
       "shops": "Shops",
       "books": "Books",
+      "categories": "Categories",
       "settings": "Settings"
     },
     "comingSoon": "This section is coming soon."
@@ -458,5 +461,60 @@
     "statusFilter": "Filter by status",
     "allStatuses": "All statuses",
     "noMatch": "No shops match your search or filter."
+  },
+  "AdminCategories": {
+    "title": "Categories",
+    "description": "Group books into categories shoppers can browse.",
+    "add": "New category",
+    "columns": {
+      "order": "Order",
+      "index": "No.",
+      "image": "Image",
+      "nameEn": "English name",
+      "nameVi": "Vietnamese name",
+      "actions": "Actions"
+    },
+    "fallback": "Default",
+    "fallbackHint": "Books from deleted categories move here. It can't be deleted.",
+    "empty": "No categories yet.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "editFor": "Edit {name}",
+    "deleteFor": "Delete {name}",
+    "form": {
+      "createTitle": "New category",
+      "editTitle": "Edit category",
+      "description": "Shoppers see the name in their language.",
+      "nameEn": "English name",
+      "nameEnPlaceholder": "e.g. Science fiction",
+      "nameVi": "Vietnamese name",
+      "nameViPlaceholder": "e.g. Khoa học viễn tưởng",
+      "image": "Cover image",
+      "imageHint": "JPEG, PNG or WebP, up to 5 MB.",
+      "imageAlt": "Category image",
+      "choose": "Choose image",
+      "replace": "Replace image",
+      "uploading": "Uploading…",
+      "wrongType": "Use a JPEG, PNG or WebP image.",
+      "tooBig": "The image is larger than 5 MB.",
+      "uploadFailed": "Upload failed. Please try again.",
+      "cancel": "Cancel",
+      "create": "Create",
+      "save": "Save"
+    },
+    "confirmDelete": {
+      "title": "Delete this category?",
+      "body": "{name} will be deleted. Its books move to “{fallback}”.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "reorder": {
+      "handle": "Reorder {name}",
+      "instructions": "Press space or enter to pick up a category. Use the up and down arrow keys to move it, space or enter to drop it, escape to cancel.",
+      "picked": "Picked up {name}.",
+      "moved": "{name} moved to position {position}.",
+      "dropped": "{name} dropped at position {position}.",
+      "cancelled": "Reordering {name} cancelled."
+    }
   }
 }

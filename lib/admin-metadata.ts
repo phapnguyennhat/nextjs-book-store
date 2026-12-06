@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 
 import type { routing } from "@/i18n/routing";
 
-export type AdminSection = "dashboard" | "shops" | "books" | "settings";
+export type AdminSection =
+  "dashboard" | "shops" | "books" | "categories" | "settings";
 
 /** Tab title for an admin section, e.g. "Shops · Thoth". */
 export function adminMetadata(section: AdminSection) {

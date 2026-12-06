@@ -20,7 +20,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 
 import { useShopAction } from "../hooks/use-shop-queries";
-import { errorText } from "../lib/error-text";
+import { errorText } from "@/lib/api/error-text";
 import type { ShopAction } from "../lib/shop-action";
 
 const REASON_MAX = 1000; // backend: @Size(max = 1000)

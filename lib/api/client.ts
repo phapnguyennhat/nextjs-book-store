@@ -106,3 +106,30 @@ export async function api<T>(
   }
   throw new ApiError(problem);
 }
+
+/** An upload slot from a backend `upload-urls` endpoint: PUT the file to `uploadUrl`, then save `key`. */
+export type UploadUrl = {
+  key: string;
+  uploadUrl: string;
+  headers: Record<string, string>;
+  expiresAt: string;
+};
+
+/** PUTs a file straight to S3 through a presigned URL. */
+export async function putPresigned(
+  { uploadUrl, headers }: UploadUrl,
+  file: File,
+) {
+  let res: Response;
+  try {
+    // Content-Length is signed too, but browsers forbid setting it: they derive it from the body (= file.size).
+    res = await fetch(uploadUrl, {
+      method: "PUT",
+      body: file,
+      headers: { "Content-Type": headers["Content-Type"] },
+    });
+  } catch {
+    throw new NetworkError();
+  }
+  if (!res.ok) throw new ApiError({ status: res.status }); // S3 answers XML, not a problem detail
+}

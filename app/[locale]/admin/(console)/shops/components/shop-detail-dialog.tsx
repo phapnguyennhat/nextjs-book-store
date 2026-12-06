@@ -19,7 +19,7 @@ import type { DocumentType } from "@/lib/api/shop";
 
 import { useShopKyc } from "../hooks/use-shop-queries";
 import { formatDate } from "../lib/date";
-import { errorText } from "../lib/error-text";
+import { errorText } from "@/lib/api/error-text";
 import { STATUS_BADGE } from "../lib/status-badge";
 import { DetailItem } from "./detail-item";
 import { DetailSection } from "./detail-section";
