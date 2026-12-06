@@ -11,7 +11,9 @@
     "signUp": "Sign up",
     "account": "Account",
     "registerShop": "Register a shop",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "profile": "Profile",
+    "manageShop": "Manage shop"
   },
   "ThemeToggle": {
     "label": "Toggle dark mode"
@@ -62,7 +64,8 @@
     "submit": "Sign in",
     "noAccount": "No account yet?",
     "signUpLink": "Sign up",
-    "errorTitle": "Couldn’t sign in"
+    "errorTitle": "Couldn’t sign in",
+    "passwordChanged": "Password changed. Sign in with your new password."
   },
   "SignUp": {
     "metaTitle": "Sign up",
@@ -515,6 +518,54 @@
       "moved": "{name} moved to position {position}.",
       "dropped": "{name} dropped at position {position}.",
       "cancelled": "Reordering {name} cancelled."
+    }
+  },
+  "Profile": {
+    "metaTitle": "Your profile",
+    "title": "Your profile",
+    "lead": "Your personal details, password and account.",
+    "loading": "Loading your profile…",
+    "details": {
+      "title": "Personal details",
+      "email": "Email",
+      "emailHint": "Your sign-in email can’t be changed.",
+      "submit": "Save changes",
+      "saved": "Saved.",
+      "errorTitle": "Couldn’t save your details"
+    },
+    "password": {
+      "title": "Password",
+      "description": "You’ll be signed out on every device, this one included, and sign in again with the new password.",
+      "current": "Current password",
+      "new": "New password",
+      "newHint": "At least 8 characters, with letters and numbers.",
+      "confirm": "Confirm new password",
+      "submit": "Change password",
+      "errorTitle": "Couldn’t change your password"
+    },
+    "delete": {
+      "title": "Delete account",
+      "description": "Closes your account and signs you out everywhere. If you own a bookstore, it is hidden from the storefront.",
+      "button": "Delete account",
+      "dialogTitle": "Delete your account?",
+      "dialogDescription": "You can’t undo this yourself. Enter your password to confirm.",
+      "password": "Password",
+      "confirm": "Delete my account",
+      "cancel": "Cancel",
+      "errorTitle": "Couldn’t delete your account"
+    },
+    "nav": {
+      "label": "Account",
+      "profile": "Profile",
+      "orders": "Orders"
+    },
+    "orders": {
+      "metaTitle": "Your orders",
+      "title": "Your orders",
+      "lead": "Everything you’ve ordered from Thoth bookstores.",
+      "emptyTitle": "No orders yet",
+      "emptyBody": "When you check out, each bookstore’s order shows up here so you can follow it.",
+      "browse": "Browse books"
     }
   }
 }

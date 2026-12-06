@@ -1,7 +1,11 @@
 import { format } from "date-fns";
 
 import { api } from "@/lib/api/client";
-import type { SignInValues, SignUpValues } from "@/lib/validations/auth";
+import type {
+  ProfileValues,
+  SignInValues,
+  SignUpValues,
+} from "@/lib/validations/auth";
 
 /** Mirrors the backend's UserResponse record. */
 export type User = {
@@ -77,4 +81,38 @@ export function logout(locale: string) {
 
 export function me(locale: string) {
   return api<User>("/api/auth/me", { locale });
+}
+
+export function updateProfile(values: ProfileValues, locale: string) {
+  return api<User>("/api/auth/me", {
+    method: "PUT",
+    locale,
+    body: {
+      fullName: values.fullName,
+      dateOfBirth: format(values.dateOfBirth, "yyyy-MM-dd"), // local day, as in signup
+      sex: values.sex.toUpperCase(),
+    },
+  });
+}
+
+/** 204 signs out every device, this one included (cookies cleared); 400 auth.wrong-password otherwise. */
+export function changePassword(
+  currentPassword: string,
+  newPassword: string,
+  locale: string,
+) {
+  return api<void>("/api/auth/me/password", {
+    method: "PUT",
+    body: { currentPassword, newPassword },
+    locale,
+  });
+}
+
+/** Soft delete; 204 signs out every device and locks the user's shop. 400 auth.wrong-password otherwise. */
+export function deleteAccount(password: string, locale: string) {
+  return api<void>("/api/auth/me", {
+    method: "DELETE",
+    body: { password },
+    locale,
+  });
 }

@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { QueryProvider } from "@/components/query-provider";
 import { SessionProvider } from "@/components/session-provider";
+import { Toaster } from "@/components/ui/sonner";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -57,6 +58,7 @@ export default async function LocaleLayout({
             <NuqsAdapter>
               <QueryProvider>
                 <SessionProvider>{children}</SessionProvider>
+                <Toaster />
               </QueryProvider>
             </NuqsAdapter>
           </NextIntlClientProvider>
