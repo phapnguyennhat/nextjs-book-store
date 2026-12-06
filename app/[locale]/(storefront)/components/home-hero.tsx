@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SearchIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
@@ -5,9 +6,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { gutter } from "../lib/gutter";
-import { GenreStamps } from "./genre-stamps";
 
-/** Hero: the promise, a search, and the genre sheet. */
+/** Hero: the promise, a search, and the banner: many bookshops, one parcel. */
 export async function HomeHero() {
   const t = await getTranslations("Home");
   const banner = await getTranslations("Banner");
@@ -58,11 +58,16 @@ export async function HomeHero() {
             </div>
           </form>
         </div>
-        <div className="flex min-w-0 flex-col gap-4">
-          <h2 id="genres" className="text-sm font-semibold text-night-ink">
-            {t("browseGenres")}
-          </h2>
-          <GenreStamps labelledBy="genres" />
+        {/* The banner as one big stamp, like the genre and store stamps elsewhere. */}
+        <div className="stamp-perforated min-w-0 bg-moon p-2.5 sm:p-3 lg:rotate-1">
+          <Image
+            src="/images/home-banner.svg"
+            alt={t("bannerAlt")}
+            width={1200}
+            height={900}
+            preload // above the fold on every screen size
+            className="h-auto w-full"
+          />
         </div>
       </div>
     </section>

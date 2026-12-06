@@ -1,17 +1,15 @@
 // shortcut: illustrative catalog for the home page (labelled on screen); replace with the catalog service.
 
-export const categories = [
-  { slug: "literature", icon: "feather", tone: "bg-teal text-white" },
-  { slug: "manga", icon: "zap", tone: "bg-ember text-night" },
-  { slug: "children", icon: "rabbit", tone: "bg-gold text-night" },
-  { slug: "history", icon: "landmark", tone: "bg-dusk text-white" },
-  { slug: "science", icon: "telescope", tone: "bg-night text-crescent" },
-  { slug: "business", icon: "trending", tone: "bg-teal text-white" },
-  { slug: "selfhelp", icon: "sprout", tone: "bg-dusk text-white" },
-  { slug: "secondhand", icon: "library", tone: "bg-ember text-night" },
-] as const;
-
-export type CategorySlug = (typeof categories)[number]["slug"];
+// Genre keys of the illustrative stores below (Home.category.* labels); the genre sheet itself comes from the API.
+export type CategorySlug =
+  | "literature"
+  | "manga"
+  | "children"
+  | "history"
+  | "science"
+  | "business"
+  | "selfhelp"
+  | "secondhand";
 
 export const stores = [
   {
