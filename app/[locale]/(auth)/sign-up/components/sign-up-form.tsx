@@ -7,6 +7,7 @@ import { CalendarIcon, CircleAlertIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { PasswordInput } from "@/components/auth/password-input";
+import { DobCalendar } from "@/components/site/dob-calendar";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -40,8 +41,6 @@ import {
   type SignUpInput,
   type SignUpValues,
 } from "@/lib/validations/auth";
-
-import { DobCalendar } from "./dob-calendar";
 
 const linkClass =
   "font-semibold text-teal underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none";

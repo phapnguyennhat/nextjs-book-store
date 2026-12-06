@@ -1,8 +1,9 @@
 "use client";
 
-import { LogOutIcon, StoreIcon } from "lucide-react";
+import { LogOutIcon, StoreIcon, UserRoundIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { useMyShop } from "@/hooks/use-my-shop";
 import { useSession } from "@/hooks/use-session";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -10,7 +11,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -24,6 +24,7 @@ export function UserMenu() {
   const locale = useLocale();
   const router = useRouter();
   const { user, setUser } = useSession();
+  const { data: shop } = useMyShop();
 
   // Loading: hold the slot's size so the header doesn't jump when the user arrives.
   if (user === undefined) {
@@ -83,20 +84,15 @@ export function UserMenu() {
           {user.fullName}
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
+      <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuGroup>
-          <DropdownMenuLabel className="flex flex-col gap-0.5 py-2">
-            <span className="truncate text-sm font-semibold text-foreground">
-              {user.fullName}
-            </span>
-            <span className="truncate font-normal">{user.email}</span>
-          </DropdownMenuLabel>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
+          <DropdownMenuItem className="py-2" render={<Link href="/profile" />}>
+            <UserRoundIcon />
+            {t("profile")}
+          </DropdownMenuItem>
           <DropdownMenuItem className="py-2" render={<Link href="/sell" />}>
             <StoreIcon />
-            {t("registerShop")}
+            {shop?.kycStatus === "APPROVED" ? t("manageShop") : t("registerShop")}
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
