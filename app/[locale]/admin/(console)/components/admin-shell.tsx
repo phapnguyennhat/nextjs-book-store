@@ -1,13 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  BookOpenIcon,
-  LayoutDashboardIcon,
-  LogOutIcon,
-  SettingsIcon,
-  StoreIcon,
-} from "lucide-react";
+import { LogOutIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { AdminCentered } from "@/components/admin/admin-centered";
@@ -20,12 +14,8 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { logout } from "@/lib/api/auth";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { href: "/admin/dashboard", key: "dashboard", icon: LayoutDashboardIcon },
-  { href: "/admin/shops", key: "shops", icon: StoreIcon },
-  { href: "/admin/books", key: "books", icon: BookOpenIcon },
-  { href: "/admin/settings", key: "settings", icon: SettingsIcon },
-] as const;
+import { AdminHeader } from "./admin-header";
+import { ADMIN_NAV } from "./admin-nav";
 
 const navItem =
   "flex shrink-0 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-gold/60";
@@ -95,7 +85,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           className="-mx-3 overflow-x-auto px-3 md:mx-0 md:px-0"
         >
           <ul className="flex gap-1 md:flex-col">
-            {NAV.map(({ href, key, icon: Icon }) => {
+            {ADMIN_NAV.map(({ href, key, icon: Icon }) => {
               const active =
                 pathname === href || pathname.startsWith(`${href}/`);
               return (
@@ -138,7 +128,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <main className="flex-1 px-4 py-6 md:px-10 md:py-10">{children}</main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <AdminHeader />
+        <main className="flex-1 px-4 py-6 md:px-10 md:py-10">{children}</main>
+      </div>
     </div>
   );
 }

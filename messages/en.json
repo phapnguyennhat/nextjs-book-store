@@ -7,11 +7,14 @@
     "searchLabel": "Search",
     "searchPlaceholder": "Search books, authors, bookstores…",
     "mainNav": "Main",
-    "sell": "Sell on Thoth",
     "cart": "Cart ({count})",
     "signIn": "Sign in",
     "account": "Account",
+    "registerShop": "Register a shop",
     "signOut": "Sign out"
+  },
+  "ThemeToggle": {
+    "label": "Toggle dark mode"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -375,6 +378,7 @@
     "notAdmin": "This account doesn’t have admin access."
   },
   "Admin": {
+    "breadcrumb": "Breadcrumb",
     "title": "Admin console",
     "signOut": "Sign out",
     "forbidden": "This account doesn’t have admin access.",

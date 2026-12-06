@@ -107,6 +107,27 @@
   --sidebar-ring: var(--gold);
 }
 
+/* Dark mode: the page takes the night palette the header and hero already use. */
+.dark {
+  --teal: #3a9890; /* lifted so teal links stay readable on night */
+
+  --background: var(--night-deep);
+  --foreground: var(--moon);
+  --card: var(--night);
+  --card-foreground: var(--moon);
+  --popover: var(--night-raised);
+  --popover-foreground: var(--moon);
+  --secondary: var(--night-raised);
+  --secondary-foreground: var(--moon);
+  --muted: var(--night-raised);
+  --muted-foreground: var(--night-ink);
+  --accent: #1d3d47;
+  --accent-foreground: #b4e2dc;
+  --destructive: #f97066;
+  --border: var(--night-line);
+  --input: #3a4b7a;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
