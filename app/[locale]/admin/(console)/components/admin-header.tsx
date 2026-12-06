@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import {
   Breadcrumb,
@@ -45,7 +46,10 @@ export function AdminHeader() {
           )}
         </BreadcrumbList>
       </Breadcrumb>
-      <ThemeToggle className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50" />
+      <div className="flex items-center gap-1">
+        <ThemeToggle className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50" />
+        <LocaleSwitcher className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 data-[popup-open]:bg-muted data-[popup-open]:text-foreground" />
+      </div>
     </header>
   );
 }

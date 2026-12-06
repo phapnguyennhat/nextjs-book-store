@@ -12,15 +12,20 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
-export function LocaleSwitcher() {
+/** `className` overrides the trigger colours, like ThemeToggle, for use outside the dark site header. */
+export function LocaleSwitcher({ className }: { className?: string }) {
   const t = useTranslations("LocaleSwitcher");
   const active = useLocale();
   const pathname = usePathname();
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label={t("label")} className={headerIconButton}>
+      <DropdownMenuTrigger
+        aria-label={t("label")}
+        className={cn(headerIconButton, className)}
+      >
         <LanguagesIcon aria-hidden="true" className="size-5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
