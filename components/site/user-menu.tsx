@@ -25,6 +25,7 @@ export function UserMenu() {
   const router = useRouter();
   const { user, setUser } = useSession();
   const { data: shop } = useMyShop();
+  const approved = shop?.kycStatus === "APPROVED"; // approved sellers manage their shop in the seller console
 
   // Loading: hold the slot's size so the header doesn't jump when the user arrives.
   if (user === undefined) {
@@ -90,9 +91,12 @@ export function UserMenu() {
             <UserRoundIcon />
             {t("profile")}
           </DropdownMenuItem>
-          <DropdownMenuItem className="py-2" render={<Link href="/sell" />}>
+          <DropdownMenuItem
+            className="py-2"
+            render={<Link href={approved ? "/seller" : "/sell"} />}
+          >
             <StoreIcon />
-            {shop?.kycStatus === "APPROVED" ? t("manageShop") : t("registerShop")}
+            {approved ? t("manageShop") : t("registerShop")}
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { ConsolePagination } from "@/components/console/console-pagination";
 import type { ShopRow } from "@/lib/api/admin";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,6 @@ import type { ShopAction } from "../lib/shop-action";
 import { PAGE_SIZE } from "../lib/shop-search-params";
 import { ShopActionDialog } from "./shop-action-dialog";
 import { ShopDetailDialog } from "./shop-detail-dialog";
-import { ShopPagination } from "./shop-pagination";
 import { ShopTableHeader } from "./shop-table-header";
 import { ShopTableRow } from "./shop-table-row";
 import { ShopToolbar } from "./shop-toolbar";
@@ -116,7 +116,8 @@ export function ShopTableContent() {
       </div>
 
       {page && page.page.totalPages > 1 && (
-        <ShopPagination
+        <ConsolePagination
+          label={t("pagination")}
           current={page.page.number + 1}
           total={page.page.totalPages}
           onPage={(p) => setPageNumber(p - 1)}

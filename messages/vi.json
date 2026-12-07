@@ -127,7 +127,11 @@
     "idNumberFormat": "Số CCCD gồm đúng 12 chữ số.",
     "taxCodeFormat": "10 chữ số, hoặc 10 chữ số + “-” + 3 chữ số cho chi nhánh.",
     "accountNumberFormat": "Gồm 6–20 chữ số, không có khoảng trắng.",
-    "imageRequired": "Vui lòng tải ảnh lên."
+    "imageRequired": "Vui lòng tải ảnh lên.",
+    "priceInvalid": "Nhập số tiền từ 1 đến 1.000.000.000 đồng.",
+    "stockInvalid": "Nhập số nguyên từ 0 đến 1.000.000.",
+    "discountTooHigh": "Giá khuyến mãi phải thấp hơn giá bán.",
+    "imagesRequired": "Hãy thêm ít nhất một ảnh."
   },
   "Errors": {
     "network": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
@@ -382,21 +386,135 @@
     "description": "Đăng nhập bằng tài khoản quản trị viên.",
     "notAdmin": "Tài khoản này không có quyền quản trị."
   },
-  "Admin": {
+  "Console": {
     "breadcrumb": "Đường dẫn",
-    "title": "Trang quản trị",
     "signOut": "Đăng xuất",
-    "forbidden": "Tài khoản này không có quyền quản trị.",
-    "switchAccount": "Đăng nhập bằng tài khoản khác",
+    "comingSoon": "Mục này sẽ sớm ra mắt.",
     "nav": {
-      "label": "Mục quản trị",
       "dashboard": "Tổng quan",
       "shops": "Cửa hàng",
       "books": "Sách",
       "categories": "Danh mục",
-      "settings": "Cài đặt"
+      "settings": "Cài đặt",
+      "orders": "Đơn hàng",
+      "profile": "Hồ sơ cửa hàng"
     },
-    "comingSoon": "Mục này sẽ sớm ra mắt."
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau",
+      "goToPage": "Trang {page}"
+    }
+  },
+  "Admin": {
+    "title": "Trang quản trị",
+    "navLabel": "Mục quản trị",
+    "forbidden": "Tài khoản này không có quyền quản trị.",
+    "switchAccount": "Đăng nhập bằng tài khoản khác"
+  },
+  "Seller": {
+    "title": "Kênh người bán",
+    "navLabel": "Mục cửa hàng",
+    "profile": {
+      "lead": "Thông tin người mua thấy trên trang cửa hàng. Thay đổi được lưu ngay và không ảnh hưởng đến việc xác minh.",
+      "saved": "Đã lưu.",
+      "submit": "Lưu thay đổi"
+    }
+  },
+  "SellerBooks": {
+    "title": "Sách",
+    "description": "Danh mục sách của bạn. Sách bị ẩn vẫn nằm ở đây nhưng không hiển thị trên cửa hàng.",
+    "add": "Thêm sách",
+    "empty": "Chưa có sách nào. Hãy thêm cuốn đầu tiên.",
+    "pagination": "Trang sách",
+    "hidden": "Đang ẩn",
+    "imageErrorHint": "Không tải được ảnh này. Hãy thay bằng ảnh khác.",
+    "actionsFor": "Thao tác cho {title}",
+    "columns": {
+      "index": "STT",
+      "name": "Tên sách",
+      "price": "Giá",
+      "stock": "Tồn kho",
+      "category": "Danh mục",
+      "author": "Tác giả",
+      "orders": "Đơn hàng",
+      "actions": "Thao tác"
+    },
+    "actions": {
+      "edit": "Chỉnh sửa",
+      "hide": "Ẩn khỏi cửa hàng",
+      "show": "Hiện trên cửa hàng",
+      "delete": "Xóa"
+    },
+    "toast": {
+      "created": "Đã thêm sách.",
+      "saved": "Đã lưu thay đổi.",
+      "hidden": "Đã ẩn “{title}” khỏi cửa hàng.",
+      "shown": "“{title}” đã hiển thị lại trên cửa hàng."
+    },
+    "form": {
+      "createTitle": "Thêm sách",
+      "editTitle": "Chỉnh sửa sách",
+      "description": "Người mua sẽ thấy các thông tin này trên trang sách.",
+      "title": "Tên sách",
+      "author": "Tác giả",
+      "category": "Danh mục",
+      "categoryPlaceholder": "Chọn danh mục",
+      "language": "Ngôn ngữ",
+      "stock": "Tồn kho",
+      "price": "Giá bán (₫)",
+      "discountedPrice": "Giá khuyến mãi (₫, không bắt buộc)",
+      "discountedPriceHint": "Để trống nếu không giảm giá.",
+      "images": "Hình ảnh",
+      "imagesHint": "Tối đa 5 ảnh JPEG, PNG hoặc WebP, mỗi ảnh tối đa 5 MB. Ảnh đầu tiên là ảnh bìa.",
+      "addImages": "Thêm ảnh",
+      "uploading": "Đang tải lên…",
+      "cover": "Ảnh bìa",
+      "imageAlt": "Ảnh {n}",
+      "removeImage": "Xóa ảnh {n}",
+      "replaceImage": "Thay ảnh {n}",
+      "wrongType": "Hãy dùng ảnh JPEG, PNG hoặc WebP.",
+      "tooBig": "Mỗi ảnh tối đa 5 MB.",
+      "tooMany": "Bạn chỉ có thể thêm tối đa 5 ảnh.",
+      "uploadFailed": "Tải lên thất bại. Hãy thử lại.",
+      "descriptionLabel": "Mô tả",
+      "cancel": "Hủy",
+      "create": "Thêm sách",
+      "save": "Lưu thay đổi"
+    },
+    "editor": {
+      "toolbar": "Định dạng",
+      "bold": "In đậm",
+      "italic": "In nghiêng",
+      "heading2": "Tiêu đề",
+      "heading3": "Tiêu đề phụ",
+      "bulletList": "Danh sách dấu chấm",
+      "orderedList": "Danh sách đánh số",
+      "blockquote": "Trích dẫn",
+      "undo": "Hoàn tác",
+      "redo": "Làm lại"
+    },
+    "confirmDelete": {
+      "title": "Xóa cuốn sách này?",
+      "body": "“{title}” sẽ bị gỡ khỏi shop của bạn và khỏi trang cửa hàng.",
+      "cancel": "Hủy",
+      "confirm": "Xóa"
+    },
+    "confirmHide": {
+      "title": "Ẩn cuốn sách này?",
+      "body": "“{title}” sẽ không hiển thị trên cửa hàng. Sách vẫn nằm trong danh sách và bạn có thể hiện lại bất cứ lúc nào.",
+      "cancel": "Hủy",
+      "confirm": "Ẩn"
+    },
+    "languages": {
+      "VI": "Tiếng Việt",
+      "EN": "Tiếng Anh",
+      "FR": "Tiếng Pháp",
+      "DE": "Tiếng Đức",
+      "JA": "Tiếng Nhật",
+      "KO": "Tiếng Hàn",
+      "ZH": "Tiếng Trung",
+      "OTHER": "Khác"
+    }
   },
   "AdminShops": {
     "title": "Cửa hàng",
@@ -418,8 +536,6 @@
       "actions": "Thao tác"
     },
     "empty": "Chưa có cửa hàng nào.",
-    "previous": "Trước",
-    "next": "Sau",
     "actionsFor": "Thao tác cho {name}",
     "actions": {
       "detail": "Chi tiết",
@@ -458,7 +574,6 @@
       "open": "Mở"
     },
     "pagination": "Phân trang cửa hàng",
-    "goToPage": "Trang {page}",
     "search": "Tìm cửa hàng",
     "searchPlaceholder": "Tìm theo tên, email hoặc số điện thoại",
     "statusFilter": "Lọc theo trạng thái",

@@ -1,0 +1,79 @@
+import { api, putPresigned, type Page, type UploadUrl } from "./client.ts"; // relative: the schema test loads this in plain node
+
+export const BOOK_LANGUAGES = [
+  "VI",
+  "EN",
+  "FR",
+  "DE",
+  "JA",
+  "KO",
+  "ZH",
+  "OTHER",
+] as const;
+export type BookLanguage = (typeof BOOK_LANGUAGES)[number];
+
+/** Mirrors BookRequest. Prices are whole VND; `description` is HTML the backend sanitizes. */
+export type BookRequest = {
+  title: string;
+  author: string;
+  categoryId: number;
+  language: BookLanguage;
+  description: string;
+  stock: number;
+  price: number;
+  discountedPrice: number | null;
+  /** 1–5 keys from uploadBookImage, the cover first. */
+  imageKeys: string[];
+};
+
+/** Mirrors BookResponse. `imageUrls` are presigned for an hour, in `imageKeys` order. */
+export type Book = BookRequest & {
+  id: number;
+  imageUrls: string[];
+  hidden: boolean;
+  /** Always 0 until the orders module exists. */
+  orderCount: number;
+  createdAt: string;
+};
+
+const BASE = "/api/my-shop/books";
+
+/** The seller's books, newest first, hidden ones included. 403 shop.not-approved until KYC is approved. */
+export function listMyBooks(page: number, size: number, locale: string) {
+  const query = new URLSearchParams({ page: String(page), size: String(size) });
+  return api<Page<Book>>(`${BASE}?${query}`, { locale });
+}
+
+/** 400 book.image-invalid for keys not uploaded by this shop, book.category-invalid for an unknown category. */
+export function createBook(body: BookRequest, locale: string) {
+  return api<Book>(BASE, { method: "POST", body, locale });
+}
+
+export function updateBook(id: number, body: BookRequest, locale: string) {
+  return api<Book>(`${BASE}/${id}`, { method: "PUT", body, locale });
+}
+
+/** Hidden books stay in the console but leave the storefront. */
+export function setBookHidden(id: number, hidden: boolean, locale: string) {
+  return api<Book>(`${BASE}/${id}/visibility`, {
+    method: "PUT",
+    body: { hidden },
+    locale,
+  });
+}
+
+/** Soft delete: gone from the console and the storefront, the row stays for past orders. */
+export function deleteBook(id: number, locale: string) {
+  return api<void>(`${BASE}/${id}`, { method: "DELETE", locale });
+}
+
+/** Uploads straight to S3 and returns the key to put in imageKeys. JPEG, PNG or WebP, at most 5 MB. */
+export async function uploadBookImage(file: File, locale: string) {
+  const slot = await api<UploadUrl>(`${BASE}/upload-urls`, {
+    method: "POST",
+    body: { contentType: file.type, size: file.size },
+    locale,
+  });
+  await putPresigned(slot, file);
+  return slot.key;
+}

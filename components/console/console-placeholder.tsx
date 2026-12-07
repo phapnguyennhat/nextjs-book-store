@@ -1,10 +1,14 @@
 import { getTranslations } from "next-intl/server";
 
-import type { AdminSection } from "@/lib/admin-metadata";
+import type { ConsoleSection } from "@/lib/console-metadata";
 
 // shortcut: one stub for every section, replace per page as each gets real content.
-export async function AdminPlaceholder({ section }: { section: AdminSection }) {
-  const t = await getTranslations("Admin");
+export async function ConsolePlaceholder({
+  section,
+}: {
+  section: ConsoleSection;
+}) {
+  const t = await getTranslations("Console");
   return (
     <>
       <h1 className="text-3xl font-extrabold tracking-tight">

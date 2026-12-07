@@ -1,4 +1,4 @@
-import { api } from "@/lib/api/client";
+import { api, type Page } from "@/lib/api/client";
 import type { Kyc, KycStatus, SellerType } from "@/lib/api/shop";
 
 /** The statuses an admin sees: submitted at least once (drafts stay private to the seller). */
@@ -28,16 +28,6 @@ export type ShopRow = {
   submittedAt: string;
 };
 
-/** Spring's PagedModel. `number` is zero-based. */
-export type Page<T> = {
-  content: T[];
-  page: {
-    size: number;
-    number: number;
-    totalElements: number;
-    totalPages: number;
-  };
-};
 
 /** The table's status filter: one KYC status, or locked shops (whatever their status). Also the summary cards. */
 export type ShopFilter = ReviewedStatus | "LOCKED";

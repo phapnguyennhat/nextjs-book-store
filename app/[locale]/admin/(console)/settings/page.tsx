@@ -1,10 +1,10 @@
 import { setRequestLocale } from "next-intl/server";
 
-import { AdminPlaceholder } from "@/components/admin/admin-placeholder";
-import { adminMetadata } from "@/lib/admin-metadata";
+import { ConsolePlaceholder } from "@/components/console/console-placeholder";
+import { consoleMetadata } from "@/lib/console-metadata";
 import type { routing } from "@/i18n/routing";
 
-export const generateMetadata = adminMetadata("settings");
+export const generateMetadata = consoleMetadata("settings");
 
 export default async function AdminSettingsPage({
   params,
@@ -12,5 +12,5 @@ export default async function AdminSettingsPage({
   const { locale } = await params;
   setRequestLocale(locale as (typeof routing.locales)[number]);
 
-  return <AdminPlaceholder section="settings" />;
+  return <ConsolePlaceholder section="settings" />;
 }
