@@ -1,28 +1,22 @@
 "use client";
 
 import * as React from "react";
-import { LogOutIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { AdminCentered } from "@/components/admin/admin-centered";
 import { AuthCard } from "@/components/auth/auth-card";
+import { ConsoleShell } from "@/components/console/console-shell";
 import { useSession } from "@/hooks/use-session";
-import { LogoMark } from "@/components/site/logo-mark";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { logout } from "@/lib/api/auth";
-import { cn } from "@/lib/utils";
 
-import { AdminHeader } from "./admin-header";
 import { ADMIN_NAV } from "./admin-nav";
 
-const navItem =
-  "flex shrink-0 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-gold/60";
-
 /**
- * Admin console frame: sidebar on desktop, a scrolling top bar on phones. The role check here only decides
- * what to show: every /api/admin/** call is authorized again by the backend, so a forged client state gets nothing.
+ * Admin console frame. The role check here only decides what to show: every /api/admin/** call
+ * is authorized again by the backend, so a forged client state gets nothing.
  */
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Admin");
@@ -62,76 +56,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col md:flex-row">
-      <aside className="flex flex-col gap-4 bg-night p-3 text-moon md:sticky md:top-0 md:h-dvh md:w-60 md:shrink-0 md:p-4">
-        <div className="flex items-center gap-2.5 px-1 text-lg font-extrabold tracking-tight text-crescent">
-          <LogoMark className="size-7" />
-          {t("title")}
-          <button
-            type="button"
-            onClick={signOut}
-            aria-label={t("signOut")}
-            className={cn(
-              navItem,
-              "ml-auto px-2 text-night-ink hover:text-moon md:hidden",
-            )}
-          >
-            <LogOutIcon className="size-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <nav
-          aria-label={t("nav.label")}
-          className="-mx-3 overflow-x-auto px-3 md:mx-0 md:px-0"
-        >
-          <ul className="flex gap-1 md:flex-col">
-            {ADMIN_NAV.map(({ href, key, icon: Icon }) => {
-              const active =
-                pathname === href || pathname.startsWith(`${href}/`);
-              return (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      navItem,
-                      active
-                        ? "bg-night-raised text-crescent"
-                        : "text-night-ink hover:bg-night-raised/60 hover:text-moon",
-                    )}
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
-                    {t(`nav.${key}`)}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="hidden border-t border-night-line pt-4 md:mt-auto md:block">
-          <p className="truncate px-3 text-sm font-semibold">{user.fullName}</p>
-          <p className="mb-2 truncate px-3 text-xs text-night-ink">
-            {user.email}
-          </p>
-          <button
-            type="button"
-            onClick={signOut}
-            className={cn(
-              navItem,
-              "w-full text-night-ink hover:bg-night-raised/60 hover:text-moon",
-            )}
-          >
-            <LogOutIcon className="size-4" aria-hidden="true" />
-            {t("signOut")}
-          </button>
-        </div>
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <AdminHeader />
-        <main className="flex-1 px-4 py-6 md:px-10 md:py-10">{children}</main>
-      </div>
-    </div>
+    <ConsoleShell
+      title={t("title")}
+      navLabel={t("navLabel")}
+      nav={ADMIN_NAV}
+      user={user}
+      onSignOut={() => void signOut()}
+    >
+      {children}
+    </ConsoleShell>
   );
 }

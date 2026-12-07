@@ -13,14 +13,14 @@ export function AccountNav() {
   const th = useTranslations("Header");
   const pathname = usePathname();
   const { data: shop } = useMyShop();
+  const approved = shop?.kycStatus === "APPROVED";
 
   const items = [
     { href: "/profile", label: t("profile"), icon: UserRoundIcon, exact: true },
     {
-      href: "/sell",
-      // same wording as the header menu
-      label:
-        shop?.kycStatus === "APPROVED" ? th("manageShop") : th("registerShop"),
+      // same link and wording as the header menu
+      href: approved ? "/seller" : "/sell",
+      label: approved ? th("manageShop") : th("registerShop"),
       icon: StoreIcon,
       exact: false,
     },

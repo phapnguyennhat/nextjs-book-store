@@ -35,14 +35,19 @@ const FIELDS = [
   "pickupAddress",
 ] as const satisfies readonly Path<ShopValues>[];
 
-/** Step 1 of selling: the store itself. Creates it, or edits it when `shop` is given. */
+/**
+ * The store itself: step 1 of selling, and the seller console's shop profile. Creates it, or edits it when
+ * `shop` is given. `submitLabel` replaces the wizard's "next step" button for a plain save.
+ */
 export function ShopForm({
   shop,
   defaultEmail,
+  submitLabel,
   onSaved,
 }: {
   shop?: MyShop;
   defaultEmail: string;
+  submitLabel?: string;
   onSaved: (shop: MyShop) => void;
 }) {
   const t = useTranslations("Shop");
@@ -176,8 +181,12 @@ export function ShopForm({
             {form.formState.isSubmitting && (
               <Spinner data-icon="inline-start" />
             )}
-            {t(shop ? "save" : "submit")}
-            <ArrowRightIcon data-icon="inline-end" />
+            {submitLabel ?? (
+              <>
+                {t(shop ? "save" : "submit")}
+                <ArrowRightIcon data-icon="inline-end" />
+              </>
+            )}
           </Button>
         </div>
       </FieldGroup>

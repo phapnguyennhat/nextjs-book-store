@@ -108,6 +108,17 @@ export async function api<T>(
 }
 
 /** An upload slot from a backend `upload-urls` endpoint: PUT the file to `uploadUrl`, then save `key`. */
+/** Spring's PagedModel. `number` is zero-based. */
+export type Page<T> = {
+  content: T[];
+  page: {
+    size: number;
+    number: number;
+    totalElements: number;
+    totalPages: number;
+  };
+};
+
 export type UploadUrl = {
   key: string;
   uploadUrl: string;

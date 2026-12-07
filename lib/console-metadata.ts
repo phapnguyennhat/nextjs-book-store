@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import type { routing } from "@/i18n/routing";
+import type messages from "@/messages/vi.json";
 
-export type AdminSection =
-  "dashboard" | "shops" | "books" | "categories" | "settings";
+export type ConsoleSection = keyof (typeof messages)["Console"]["nav"];
 
-/** Tab title for an admin section, e.g. "Shops · Thoth". */
-export function adminMetadata(section: AdminSection) {
+/** Tab title for an admin or seller console section, e.g. "Shops · Thoth". */
+export function consoleMetadata(section: ConsoleSection) {
   return async function generateMetadata({
     params,
   }: {
@@ -16,7 +16,7 @@ export function adminMetadata(section: AdminSection) {
     const { locale } = await params;
     const t = await getTranslations({
       locale: locale as (typeof routing.locales)[number],
-      namespace: "Admin",
+      namespace: "Console",
     });
     return { title: t(`nav.${section}`) };
   };

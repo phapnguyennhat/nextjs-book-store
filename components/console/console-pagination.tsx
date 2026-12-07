@@ -13,22 +13,25 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
-import { pageItems } from "../lib/pagination";
+import { pageItems } from "@/lib/pagination";
 
 /**
  * Numbered pages (1-based) with previous/next. The page lives in component state, so each link's click only
  * switches pages; its href exists so the link stays focusable and keyboard-usable.
  */
-export function ShopPagination({
+export function ConsolePagination({
+  label,
   current,
   total,
   onPage,
 }: {
+  /** Names the list, e.g. "Shop pages". */
+  label: string;
   current: number;
   total: number;
   onPage: (page: number) => void;
 }) {
-  const t = useTranslations("AdminShops");
+  const t = useTranslations("Console.pagination");
   const go = (p: number) => (e: React.MouseEvent) => {
     e.preventDefault();
     if (p >= 1 && p <= total && p !== current) onPage(p);
@@ -39,7 +42,7 @@ export function ShopPagination({
       : {};
 
   return (
-    <Pagination aria-label={t("pagination")} className="justify-end">
+    <Pagination aria-label={label} className="justify-end">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious

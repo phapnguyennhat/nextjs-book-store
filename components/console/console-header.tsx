@@ -12,16 +12,20 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 
-import { ADMIN_NAV } from "./admin-nav";
+import type { ConsoleNavItem } from "./console-nav";
 
-export function AdminHeader() {
-  const t = useTranslations("Admin");
-  const pathname = usePathname();
-  const section = ADMIN_NAV.find(
-    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
-  );
+export function ConsoleHeader({
+  title,
+  homeHref,
+  section,
+}: {
+  title: string;
+  homeHref: string;
+  section?: ConsoleNavItem;
+}) {
+  const t = useTranslations("Console");
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-border bg-background px-4 md:px-10">
@@ -29,11 +33,11 @@ export function AdminHeader() {
         <BreadcrumbList>
           <BreadcrumbItem>
             {section ? (
-              <BreadcrumbLink render={<Link href="/admin/dashboard" />}>
-                {t("title")}
+              <BreadcrumbLink render={<Link href={homeHref} />}>
+                {title}
               </BreadcrumbLink>
             ) : (
-              <BreadcrumbPage>{t("title")}</BreadcrumbPage>
+              <BreadcrumbPage>{title}</BreadcrumbPage>
             )}
           </BreadcrumbItem>
           {section && (

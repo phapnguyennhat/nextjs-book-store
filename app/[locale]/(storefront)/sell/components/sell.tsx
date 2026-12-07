@@ -16,7 +16,7 @@ import { KycStage } from "./kyc-stage";
 import { SellHeading } from "./sell-heading";
 import { SellPanel } from "./sell-panel";
 import { SellSteps } from "./sell-steps";
-import { ShopForm } from "./shop-form";
+import { ShopForm } from "@/components/shop/shop-form";
 
 type State =
   | { step: "loading" }

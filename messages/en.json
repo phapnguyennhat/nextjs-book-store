@@ -127,7 +127,11 @@
     "idNumberFormat": "The citizen ID number has exactly 12 digits.",
     "taxCodeFormat": "10 digits, or 10 digits + “-” + 3 digits for a branch.",
     "accountNumberFormat": "Use 6–20 digits, no spaces.",
-    "imageRequired": "Please upload an image."
+    "imageRequired": "Please upload an image.",
+    "priceInvalid": "Enter an amount from 1 to 1,000,000,000 đồng.",
+    "stockInvalid": "Enter a whole number from 0 to 1,000,000.",
+    "discountTooHigh": "The sale price must be lower than the price.",
+    "imagesRequired": "Add at least one image."
   },
   "Errors": {
     "network": "Can’t reach the server. Check your connection and try again.",
@@ -382,21 +386,135 @@
     "description": "Sign in with an administrator account.",
     "notAdmin": "This account doesn’t have admin access."
   },
-  "Admin": {
+  "Console": {
     "breadcrumb": "Breadcrumb",
-    "title": "Admin console",
     "signOut": "Sign out",
-    "forbidden": "This account doesn’t have admin access.",
-    "switchAccount": "Sign in with another account",
+    "comingSoon": "This section is coming soon.",
     "nav": {
-      "label": "Admin sections",
       "dashboard": "Dashboard",
       "shops": "Shops",
       "books": "Books",
       "categories": "Categories",
-      "settings": "Settings"
+      "settings": "Settings",
+      "orders": "Orders",
+      "profile": "Shop profile"
     },
-    "comingSoon": "This section is coming soon."
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "goToPage": "Page {page}"
+    }
+  },
+  "Admin": {
+    "title": "Admin console",
+    "navLabel": "Admin sections",
+    "forbidden": "This account doesn’t have admin access.",
+    "switchAccount": "Sign in with another account"
+  },
+  "Seller": {
+    "title": "Shop console",
+    "navLabel": "Shop sections",
+    "profile": {
+      "lead": "What buyers see on your store page. Changes are saved right away and don’t affect your verification.",
+      "saved": "Saved.",
+      "submit": "Save changes"
+    }
+  },
+  "SellerBooks": {
+    "title": "Books",
+    "description": "Your catalog. Hidden books stay here but don’t show in the store.",
+    "add": "Add book",
+    "empty": "No books yet. Add your first one.",
+    "pagination": "Book pages",
+    "hidden": "Hidden",
+    "imageErrorHint": "This image couldn’t be loaded. Replace it with a new one.",
+    "actionsFor": "Actions for {title}",
+    "columns": {
+      "index": "No.",
+      "name": "Title",
+      "price": "Price",
+      "stock": "Stock",
+      "category": "Category",
+      "author": "Author",
+      "orders": "Orders",
+      "actions": "Actions"
+    },
+    "actions": {
+      "edit": "Edit",
+      "hide": "Hide from store",
+      "show": "Show in store",
+      "delete": "Delete"
+    },
+    "toast": {
+      "created": "Book added.",
+      "saved": "Changes saved.",
+      "hidden": "“{title}” is hidden from the store.",
+      "shown": "“{title}” is back in the store."
+    },
+    "form": {
+      "createTitle": "Add a book",
+      "editTitle": "Edit book",
+      "description": "Buyers see these details on the book’s page.",
+      "title": "Title",
+      "author": "Author",
+      "category": "Category",
+      "categoryPlaceholder": "Choose a category",
+      "language": "Language",
+      "stock": "Stock",
+      "price": "Price (₫)",
+      "discountedPrice": "Sale price (₫, optional)",
+      "discountedPriceHint": "Leave empty for no discount.",
+      "images": "Images",
+      "imagesHint": "Up to 5 JPEG, PNG or WebP images, 5 MB each. The first one is the cover.",
+      "addImages": "Add images",
+      "uploading": "Uploading…",
+      "cover": "Cover",
+      "imageAlt": "Image {n}",
+      "removeImage": "Remove image {n}",
+      "replaceImage": "Replace image {n}",
+      "wrongType": "Use JPEG, PNG or WebP images.",
+      "tooBig": "Each image can be at most 5 MB.",
+      "tooMany": "You can add at most 5 images.",
+      "uploadFailed": "Upload failed. Try again.",
+      "descriptionLabel": "Description",
+      "cancel": "Cancel",
+      "create": "Add book",
+      "save": "Save changes"
+    },
+    "editor": {
+      "toolbar": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "heading2": "Heading",
+      "heading3": "Subheading",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "blockquote": "Quote",
+      "undo": "Undo",
+      "redo": "Redo"
+    },
+    "confirmDelete": {
+      "title": "Delete this book?",
+      "body": "“{title}” will be removed from your shop and from the store.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "confirmHide": {
+      "title": "Hide this book?",
+      "body": "“{title}” will be taken off the store. It stays in your list and you can show it again any time.",
+      "cancel": "Cancel",
+      "confirm": "Hide"
+    },
+    "languages": {
+      "VI": "Vietnamese",
+      "EN": "English",
+      "FR": "French",
+      "DE": "German",
+      "JA": "Japanese",
+      "KO": "Korean",
+      "ZH": "Chinese",
+      "OTHER": "Other"
+    }
   },
   "AdminShops": {
     "title": "Shops",
@@ -418,8 +536,6 @@
       "actions": "Actions"
     },
     "empty": "No shops here yet.",
-    "previous": "Previous",
-    "next": "Next",
     "actionsFor": "Actions for {name}",
     "actions": {
       "detail": "Details",
@@ -458,7 +574,6 @@
       "open": "Open"
     },
     "pagination": "Shop pages",
-    "goToPage": "Page {page}",
     "search": "Search shops",
     "searchPlaceholder": "Search by name, email or phone",
     "statusFilter": "Filter by status",
