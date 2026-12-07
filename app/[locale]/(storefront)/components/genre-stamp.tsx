@@ -55,10 +55,8 @@ export function GenreStamp({
               <span className="absolute inset-0 bg-linear-to-t from-night/85 via-night/20 to-night/40" />
             </>
           )}
-          <span className="relative flex items-start justify-between">
-            <span className="text-xs font-semibold tracking-[0.12em] uppercase opacity-80">
-              Thoth
-            </span>
+          {/* Kept when empty: the parent's justify-between needs it to pin the name to the bottom. */}
+          <span className="relative flex justify-end">
             {!image && (
               <BookOpenIcon
                 aria-hidden="true"
