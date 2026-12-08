@@ -3,8 +3,8 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 
-/** Shared item class: fixed share of the row, snapping to its start edge. */
-export const carouselItem = "shrink-0 snap-start";
+/** Shared item class: fixed share of the row, snapping to its start edge. min-w-0: long unbroken text can't widen it. */
+export const carouselItem = "min-w-0 shrink-0 snap-start";
 
 /**
  * A home-page row: title and "See all" above a native scroll-snap carousel (touch, trackpad, shift+wheel,
@@ -14,13 +14,11 @@ export function HomeCarousel({
   id,
   title,
   href,
-  note,
   children,
 }: {
   id: string;
   title: string;
   href: string;
-  note?: string;
   children: React.ReactNode;
 }) {
   const t = useTranslations("Home");
@@ -45,7 +43,6 @@ export function HomeCarousel({
       <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 py-2 [scrollbar-width:thin] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:gap-6 lg:px-0">
         {children}
       </ul>
-      {note && <p className="text-xs text-muted-foreground">{note}</p>}
     </section>
   );
 }

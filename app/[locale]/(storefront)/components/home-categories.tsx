@@ -52,7 +52,7 @@ export function HomeCategories() {
         Array.from({ length: 6 }, (_, i) => (
           <li key={i} className={item} aria-hidden="true">
             <span className="stamp-perforated block bg-secondary p-2">
-              <span className="block aspect-[4/5] animate-pulse bg-muted" />
+              <span className="block aspect-[2/3] animate-pulse bg-muted" />
             </span>
           </li>
         ))

@@ -77,3 +77,27 @@ export async function uploadBookImage(file: File, locale: string) {
   await putPresigned(slot, file);
   return slot.key;
 }
+
+export type Shelf = "NEW" | "DEALS" | "SUGGESTED";
+
+/** Mirrors StorefrontBookResponse. `price` is the list price; the buyer pays `discountedPrice` when set. */
+export type StorefrontBook = {
+  id: number;
+  title: string;
+  author: string;
+  price: number;
+  discountedPrice: number | null;
+  /** Presigned for an hour. */
+  coverUrl: string;
+  shopName: string;
+};
+
+/** Public, no sign-in needed: visible books of approved shops. DEALS is discounted only, SUGGESTED a random pick. */
+export function listStorefrontBooks(
+  shelf: Shelf,
+  size: number,
+  locale: string,
+) {
+  const query = new URLSearchParams({ shelf, size: String(size) });
+  return api<Page<StorefrontBook>>(`/api/books?${query}`, { locale });
+}
