@@ -1,4 +1,10 @@
-import { api, putPresigned, type Page, type UploadUrl } from "./client.ts"; // relative: the schema test loads this in plain node
+import {
+  api,
+  putPresigned,
+  type CursorPage,
+  type Page,
+  type UploadUrl,
+} from "./client.ts"; // relative: the schema test loads this in plain node
 
 export const BOOK_LANGUAGES = [
   "VI",
@@ -92,12 +98,19 @@ export type StorefrontBook = {
   shopName: string;
 };
 
-/** Public, no sign-in needed: visible books of approved shops. DEALS is discounted only, SUGGESTED a random pick. */
-export function listStorefrontBooks(
+/**
+ * Public, no sign-in needed: one slice of a shelf (visible books of approved shops), for infinite scroll. Start with
+ * `cursor` null. DEALS is discounted only; SUGGESTED is a shuffle that holds still while you follow its cursors.
+ */
+export function listBookFeed(
   shelf: Shelf,
+  cursor: string | null,
   size: number,
   locale: string,
 ) {
   const query = new URLSearchParams({ shelf, size: String(size) });
-  return api<Page<StorefrontBook>>(`/api/books?${query}`, { locale });
+  if (cursor) query.set("cursor", cursor);
+  return api<CursorPage<StorefrontBook>>(`/api/feed/books?${query}`, {
+    locale,
+  });
 }

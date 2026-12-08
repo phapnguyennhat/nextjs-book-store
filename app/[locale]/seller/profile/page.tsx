@@ -4,6 +4,7 @@ import { consoleMetadata } from "@/lib/console-metadata";
 import type { routing } from "@/i18n/routing";
 
 import { ShopProfileDetails } from "./components/shop-profile-details";
+import { ShopLogoCard } from "./components/shop-logo-card";
 import { ShopProfileHeader } from "./components/shop-profile-header";
 
 export const generateMetadata = consoleMetadata("profile");
@@ -17,6 +18,7 @@ export default async function SellerProfilePage({
   return (
     <>
       <ShopProfileHeader />
+      <ShopLogoCard />
       <ShopProfileDetails />
     </>
   );

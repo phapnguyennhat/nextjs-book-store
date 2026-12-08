@@ -29,7 +29,11 @@ export function BookCard({ book }: { book: StorefrontBook }) {
         <span className="absolute right-[4%] bottom-[4%] z-10 size-[16%] bg-night/80 [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
       </div>
       <div className="flex flex-col gap-1">
-        <h3 className="line-clamp-2 text-sm leading-snug font-semibold group-hover:underline group-hover:underline-offset-4">
+        {/* title: the full title on hover when it is cut off */}
+        <h3
+          title={book.title}
+          className="truncate text-sm leading-snug font-semibold group-hover:underline group-hover:underline-offset-4"
+        >
           {book.title}
         </h3>
         <p className="truncate text-xs text-muted-foreground">{book.author}</p>

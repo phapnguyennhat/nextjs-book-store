@@ -216,13 +216,11 @@
     },
     "suggested": "Gợi ý cho bạn",
     "newArrivals": "Sách mới lên kệ",
-    "deals": "Đang giảm giá",
+    "bestSellers": "Sách bán chạy",
     "seeAll": "Xem tất cả",
     "listPrice": "Giá gốc",
     "off": "−{percent}%",
-    "storesTitle": "Hiệu sách đã xác minh",
-    "storesLead": "Mỗi hiệu sách mang dấu bưu điện của Thoth chỉ sau khi hồ sơ người bán được duyệt.",
-    "allStores": "Xem mọi hiệu sách",
+    "storesTitle": "Cửa hàng bán chạy",
     "sellTitle": "Mở hiệu sách của bạn trên Thoth",
     "sellLead": "Đưa cả kệ sách lên một sàn chung. Người mua đặt từ nhiều nơi, bạn nhận đơn riêng của hiệu mình.",
     "sellSteps": {
@@ -416,7 +414,19 @@
     "profile": {
       "lead": "Thông tin người mua thấy trên trang cửa hàng. Thay đổi được lưu ngay và không ảnh hưởng đến việc xác minh.",
       "saved": "Đã lưu.",
-      "submit": "Lưu thay đổi"
+      "submit": "Lưu thay đổi",
+      "logoTitle": "Logo",
+      "logoHint": "Hiển thị trên trang cửa hàng. Ảnh vuông, JPEG, PNG hoặc WebP, tối đa 5 MB.",
+      "logoAlt": "Logo {name}",
+      "logoUpload": "Tải logo lên",
+      "logoReplace": "Thay logo",
+      "logoUploading": "Đang tải lên…",
+      "logoCropHint": "Logo hiển thị trong khung vuông. Kéo để di chuyển ảnh và phóng to cho vừa khung.",
+      "logoCropCancel": "Hủy",
+      "logoSaved": "Đã cập nhật logo.",
+      "logoWrongType": "Hãy dùng ảnh JPEG, PNG hoặc WebP.",
+      "logoTooBig": "Ảnh tối đa 5 MB.",
+      "logoFailed": "Tải lên thất bại. Hãy thử lại."
     }
   },
   "SellerBooks": {
@@ -474,11 +484,8 @@
       "wrongType": "Hãy dùng ảnh JPEG, PNG hoặc WebP.",
       "tooBig": "Mỗi ảnh tối đa 5 MB.",
       "tooMany": "Bạn chỉ có thể thêm tối đa 5 ảnh.",
-      "cropTitle": "Căn khung ảnh",
       "cropHint": "Sách hiển thị trong khung 2:3. Kéo để di chuyển ảnh và phóng to cho vừa khung.",
-      "zoom": "Thu phóng",
       "cropSkip": "Bỏ qua ảnh",
-      "cropApply": "Dùng ảnh này",
       "uploadFailed": "Tải lên thất bại. Hãy thử lại.",
       "descriptionLabel": "Mô tả",
       "cancel": "Hủy",
@@ -686,5 +693,10 @@
       "emptyBody": "Khi bạn thanh toán, đơn của từng hiệu sách sẽ hiện ở đây để bạn theo dõi.",
       "browse": "Xem sách"
     }
+  },
+  "ImageCrop": {
+    "title": "Căn khung ảnh",
+    "zoom": "Thu phóng",
+    "apply": "Dùng ảnh này"
   }
 }
