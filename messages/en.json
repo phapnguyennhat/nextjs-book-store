@@ -216,13 +216,11 @@
     },
     "suggested": "Suggested for you",
     "newArrivals": "New on the shelves",
-    "deals": "On sale",
+    "bestSellers": "Best sellers",
     "seeAll": "See all",
     "listPrice": "List price",
     "off": "−{percent}%",
-    "storesTitle": "Verified bookstores",
-    "storesLead": "A bookstore wears Thoth’s postmark only after its seller application is approved.",
-    "allStores": "Browse all bookstores",
+    "storesTitle": "Best-selling stores",
     "sellTitle": "Open your bookstore on Thoth",
     "sellLead": "Put your whole shelf on one shared marketplace. Buyers order from many stores; you get your own orders.",
     "sellSteps": {
@@ -416,7 +414,19 @@
     "profile": {
       "lead": "What buyers see on your store page. Changes are saved right away and don’t affect your verification.",
       "saved": "Saved.",
-      "submit": "Save changes"
+      "submit": "Save changes",
+      "logoTitle": "Logo",
+      "logoHint": "Shown on your store page. Square, JPEG, PNG or WebP, at most 5 MB.",
+      "logoAlt": "{name} logo",
+      "logoUpload": "Upload logo",
+      "logoReplace": "Replace logo",
+      "logoUploading": "Uploading…",
+      "logoCropHint": "Logos show in a square. Drag to move the image and zoom to fit.",
+      "logoCropCancel": "Cancel",
+      "logoSaved": "Logo updated.",
+      "logoWrongType": "Use a JPEG, PNG or WebP image.",
+      "logoTooBig": "The image can be at most 5 MB.",
+      "logoFailed": "Upload failed. Try again."
     }
   },
   "SellerBooks": {
@@ -474,11 +484,8 @@
       "wrongType": "Use JPEG, PNG or WebP images.",
       "tooBig": "Each image can be at most 5 MB.",
       "tooMany": "You can add at most 5 images.",
-      "cropTitle": "Frame the image",
       "cropHint": "Books show in a 2:3 frame. Drag to move the image and zoom to fit.",
-      "zoom": "Zoom",
       "cropSkip": "Skip image",
-      "cropApply": "Use image",
       "uploadFailed": "Upload failed. Try again.",
       "descriptionLabel": "Description",
       "cancel": "Cancel",
@@ -686,5 +693,10 @@
       "emptyBody": "When you check out, each bookstore’s order shows up here so you can follow it.",
       "browse": "Browse books"
     }
+  },
+  "ImageCrop": {
+    "title": "Frame the image",
+    "zoom": "Zoom",
+    "apply": "Use image"
   }
 }

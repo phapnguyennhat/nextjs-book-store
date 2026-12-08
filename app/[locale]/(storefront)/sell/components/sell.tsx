@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { CircleAlertIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -33,6 +34,7 @@ export function Sell() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const queryClient = useQueryClient();
   const { user } = useSession();
   const [state, setState] = React.useState<State>({ step: "loading" });
 
@@ -40,6 +42,12 @@ export function Sell() {
     setState({ step: "loading" });
     try {
       const shop = await myShop(locale);
+      if (shop.kycStatus === "APPROVED") {
+        // Seed the console's cached shop, or a stale "pending" copy would send the seller straight back here.
+        queryClient.setQueryData(["my-shop", locale], shop);
+        router.replace("/seller");
+        return; // keep the spinner while navigating
+      }
       // No KYC row yet (NOT_SUBMITTED) is a 404 too: just an empty form.
       const kyc =
         shop.kycStatus === "NOT_SUBMITTED"
@@ -52,7 +60,7 @@ export function Sell() {
     } catch (e) {
       setState(notFound(e) ? { step: "shop" } : { step: "error" });
     }
-  }, [locale]);
+  }, [locale, queryClient, router]);
 
   // Client-side guard: the access cookie may be gone while the refresh cookie still holds the session.
   React.useEffect(() => {

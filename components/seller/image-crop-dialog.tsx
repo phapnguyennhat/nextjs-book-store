@@ -5,6 +5,7 @@ import Cropper, { type Area } from "react-easy-crop";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -14,22 +15,29 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import { COVER_ASPECT } from "../lib/crop-image";
-
 /**
- * Frames one picked image in the 2:3 cover shape: drag to move, zoom with the slider, wheel or pinch.
- * `onCrop` gets the chosen area in the source image's pixels; closing without it skips the image.
+ * Frames one picked image in the `aspect` shape (width / height): drag to move, zoom with the slider, wheel or pinch.
+ * `onCrop` gets the chosen area in the source image's pixels; closing without it calls `onSkip`.
  */
-export function BookImageCropDialog({
+export function ImageCropDialog({
   file,
+  aspect,
+  hint,
+  skipLabel,
+  frameClassName,
   onCrop,
   onSkip,
 }: {
   file: File | null;
+  aspect: number;
+  hint: string;
+  skipLabel: string;
+  /** Sizes the frame; give it the same aspect ratio as `aspect`. */
+  frameClassName: string;
   onCrop: (area: Area) => void;
   onSkip: () => void;
 }) {
-  const t = useTranslations("SellerBooks.form");
+  const t = useTranslations("ImageCrop");
   const [crop, setCrop] = React.useState({ x: 0, y: 0 });
   const [zoom, setZoom] = React.useState(1);
   const area = React.useRef<Area | null>(null);
@@ -56,16 +64,21 @@ export function BookImageCropDialog({
     <Dialog open={!!file} onOpenChange={(open) => !open && onSkip()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{t("cropTitle")}</DialogTitle>
-          <DialogDescription>{t("cropHint")}</DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{hint}</DialogDescription>
         </DialogHeader>
-        <div className="relative mx-auto aspect-[2/3] w-full max-w-72 overflow-hidden rounded-md bg-muted">
+        <div
+          className={cn(
+            "relative mx-auto w-full overflow-hidden rounded-md bg-muted",
+            frameClassName,
+          )}
+        >
           {url && (
             <Cropper
               image={url}
               crop={crop}
               zoom={zoom}
-              aspect={COVER_ASPECT}
+              aspect={aspect}
               objectFit="cover"
               onCropChange={setCrop}
               onZoomChange={setZoom}
@@ -85,13 +98,13 @@ export function BookImageCropDialog({
         />
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onSkip}>
-            {t("cropSkip")}
+            {skipLabel}
           </Button>
           <Button
             type="button"
             onClick={() => area.current && onCrop(area.current)}
           >
-            {t("cropApply")}
+            {t("apply")}
           </Button>
         </DialogFooter>
       </DialogContent>

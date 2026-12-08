@@ -5,11 +5,13 @@ import { ImagePlusIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Area } from "react-easy-crop";
 
+import { ImageCropDialog } from "@/components/seller/image-crop-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { uploadBookImage } from "@/lib/api/book";
 import { ApiError } from "@/lib/api/client";
+import { COVER_ASPECT, cropImage } from "@/lib/crop-image";
 import { cn } from "@/lib/utils";
 import {
   BOOK_IMAGE_TYPES,
@@ -18,8 +20,6 @@ import {
   type BookImage,
 } from "@/lib/validations/book";
 
-import { cropImage } from "../lib/crop-image";
-import { BookImageCropDialog } from "./book-image-crop-dialog";
 import { ImageWithFallback } from "./image-with-fallback";
 
 const ACCEPT = BOOK_IMAGE_TYPES.join(",");
@@ -139,7 +139,7 @@ export function BookImagesField({
     const { files, slot } = queue;
     let file: File;
     try {
-      file = await cropImage(files[0], area);
+      file = await cropImage(files[0], area, COVER_ASPECT, 800); // 800×1200 is plenty for a card or a detail page
     } catch {
       setError(t("uploadFailed"));
       return next();
@@ -245,8 +245,12 @@ export function BookImagesField({
           </li>
         )}
       </ul>
-      <BookImageCropDialog
+      <ImageCropDialog
         file={queue?.files[0] ?? null}
+        aspect={COVER_ASPECT}
+        hint={t("cropHint")}
+        skipLabel={t("cropSkip")}
+        frameClassName="aspect-[2/3] max-w-72"
         onCrop={(area) => void crop(area)}
         onSkip={next}
       />

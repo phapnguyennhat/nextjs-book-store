@@ -108,6 +108,15 @@ export async function api<T>(
 }
 
 /** An upload slot from a backend `upload-urls` endpoint: PUT the file to `uploadUrl`, then save `key`. */
+/**
+ * The backend's CursorPage, for infinite scroll: send `nextCursor` back as `?cursor=` for the next slice; null on the
+ * last one. The cursor is opaque: never build or read it.
+ */
+export type CursorPage<T> = {
+  content: T[];
+  nextCursor: string | null;
+};
+
 /** Spring's PagedModel. `number` is zero-based. */
 export type Page<T> = {
   content: T[];

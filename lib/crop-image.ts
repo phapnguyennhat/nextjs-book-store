@@ -2,13 +2,22 @@ import type { Area } from "react-easy-crop";
 
 /** Book images are cropped to the storefront's 2:3 cover shape before upload. */
 export const COVER_ASPECT = 2 / 3;
-const MAX_WIDTH = 800; // 800×1200 is plenty for a card or a detail page
+/** Shop logos are square. */
+export const LOGO_ASPECT = 1;
 
-/** Draws `area` (source pixels) of `file` onto a canvas at most MAX_WIDTH wide and returns it as a JPEG. */
-export async function cropImage(file: File, area: Area): Promise<File> {
+/**
+ * Draws `area` (source pixels) of `file` onto a canvas `aspect` wide/high and at most `maxWidth` wide, and returns it
+ * as a JPEG.
+ */
+export async function cropImage(
+  file: File,
+  area: Area,
+  aspect: number,
+  maxWidth: number,
+): Promise<File> {
   const bitmap = await createImageBitmap(file);
-  const width = Math.round(Math.min(area.width, MAX_WIDTH));
-  const height = Math.round(width / COVER_ASPECT);
+  const width = Math.round(Math.min(area.width, maxWidth));
+  const height = Math.round(width / aspect);
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;

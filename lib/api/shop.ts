@@ -1,13 +1,15 @@
-import { api, putPresigned, type UploadUrl } from "@/lib/api/client";
+import {
+  api,
+  putPresigned,
+  type CursorPage,
+  type UploadUrl,
+} from "@/lib/api/client";
 
 export type KycStatus =
-  | "NOT_SUBMITTED"
-  | "DRAFT"
-  | "PENDING"
-  | "APPROVED"
-  | "REJECTED";
+  "NOT_SUBMITTED" | "DRAFT" | "PENDING" | "APPROVED" | "REJECTED";
 export type SellerType = "INDIVIDUAL" | "HOUSEHOLD_BUSINESS" | "COMPANY";
-export type DocumentType = "ID_FRONT" | "ID_BACK" | "SELFIE" | "BUSINESS_LICENSE";
+export type DocumentType =
+  "ID_FRONT" | "ID_BACK" | "SELFIE" | "BUSINESS_LICENSE";
 
 /** Mirrors the backend's ShopRequest record. */
 export type ShopRequest = {
@@ -23,6 +25,8 @@ export type ShopRequest = {
 export type MyShop = Required<Omit<ShopRequest, "description">> & {
   id: number;
   description: string | null;
+  /** Presigned for an hour; null until a logo is set. */
+  logoUrl: string | null;
   kycStatus: KycStatus;
   rejectionReason: string | null;
 };
@@ -67,6 +71,28 @@ export type Kyc = { [K in keyof KycRequest]-?: KycRequest[K] | null } & {
   rejectionReason: string | null;
 };
 
+/** Mirrors StorefrontShopResponse. `logoUrl` is presigned for an hour; `verifiedAt` is when KYC was approved. */
+export type StorefrontShop = {
+  id: number;
+  name: string;
+  slug: string;
+  logoUrl: string | null;
+  verifiedAt: string | null;
+};
+
+/** Public, no sign-in needed: one slice of the approved, unlocked shops (most recently verified first). Start with `cursor` null. */
+export function listShopFeed(
+  cursor: string | null,
+  size: number,
+  locale: string,
+) {
+  const query = new URLSearchParams({ size: String(size) });
+  if (cursor) query.set("cursor", cursor);
+  return api<CursorPage<StorefrontShop>>(`/api/feed/shops?${query}`, {
+    locale,
+  });
+}
+
 /** 404 with code shop.not-found when the user has no shop yet. */
 export function myShop(locale: string) {
   return api<MyShop>("/api/my-shop", { locale });
@@ -79,6 +105,21 @@ export function createShop(body: ShopRequest, locale: string) {
 /** Allowed in any KYC state: store details aren't part of the verified data. */
 export function updateShop(body: ShopRequest, locale: string) {
   return api<MyShop>("/api/my-shop", { method: "PUT", body, locale });
+}
+
+/** Uploads straight to S3, then makes it the logo (the old one is deleted). JPEG, PNG or WebP, at most 5 MB. */
+export async function uploadLogo(file: File, locale: string) {
+  const slot = await api<UploadUrl>("/api/my-shop/logo/upload-url", {
+    method: "POST",
+    body: { contentType: file.type, size: file.size },
+    locale,
+  });
+  await putPresigned(slot, file);
+  return api<MyShop>("/api/my-shop/logo", {
+    method: "PUT",
+    body: { key: slot.key },
+    locale,
+  });
 }
 
 /** 404 with code kyc.not-found until the first draft is saved. */
