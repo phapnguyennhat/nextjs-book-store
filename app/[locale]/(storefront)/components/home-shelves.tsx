@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
 
-import { newArrivals, suggested } from "../lib/catalog";
 import { gutter } from "../lib/gutter";
 import { BookShelf } from "./book-shelf";
 import { HomeCategories } from "./home-categories";
@@ -17,16 +16,15 @@ export async function HomeShelves() {
     >
       <BookShelf
         id="suggested"
+        shelf="SUGGESTED"
         title={t("suggested")}
-        books={suggested}
         href="/books?sort=suggested"
-        note={t("sampleNote")}
       />
       <HomeCategories />
       <BookShelf
         id="new"
+        shelf="NEW"
         title={t("newArrivals")}
-        books={newArrivals}
         href="/books?sort=new"
       />
     </div>

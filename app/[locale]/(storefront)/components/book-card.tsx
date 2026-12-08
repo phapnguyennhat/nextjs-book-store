@@ -2,19 +2,20 @@ import { BadgeCheckIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import type { StorefrontBook } from "@/lib/api/book";
 
-import { type Book, storeName } from "../lib/catalog";
 import { BookCover } from "./book-cover";
 
 /** A book on a shelf: mounted jacket, title, author, store and price. */
-export function BookCard({ book }: { book: Book }) {
+export function BookCard({ book }: { book: StorefrontBook }) {
   const t = useTranslations("Home");
   const format = useFormatter();
   const vnd = (n: number) =>
     format.number(n, { style: "currency", currency: "VND" });
-  const off = book.listPrice
-    ? Math.round((1 - book.price / book.listPrice) * 100)
-    : 0;
+  // The API's price is the list price; the buyer pays the discounted one when set.
+  const pays = book.discountedPrice ?? book.price;
+  const listPrice = book.discountedPrice === null ? null : book.price;
+  const off = listPrice ? Math.round((1 - pays / listPrice) * 100) : 0;
 
   return (
     <Link
@@ -23,7 +24,7 @@ export function BookCard({ book }: { book: Book }) {
     >
       {/* Album mount: moon card, the jacket held by two photo corners. */}
       <div className="relative rounded-[3px] bg-moon p-[7%] ring-1 ring-border">
-        <BookCover book={book} />
+        <BookCover url={book.coverUrl} />
         <span className="absolute top-[4%] left-[4%] z-10 size-[16%] bg-night/80 [clip-path:polygon(0_0,100%_0,0_100%)]" />
         <span className="absolute right-[4%] bottom-[4%] z-10 size-[16%] bg-night/80 [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
       </div>
@@ -34,20 +35,20 @@ export function BookCard({ book }: { book: Book }) {
         <p className="truncate text-xs text-muted-foreground">{book.author}</p>
         <p className="flex items-center gap-1 text-xs font-medium text-teal">
           <BadgeCheckIcon aria-hidden="true" className="size-3.5 shrink-0" />
-          <span className="truncate">{storeName(book.store)}</span>
+          <span className="truncate">{book.shopName}</span>
         </p>
         <p className="mt-1 flex items-baseline gap-2 tabular-nums">
-          <span className="text-base font-bold">{vnd(book.price)}</span>
-          {book.listPrice && (
+          <span className="text-base font-bold">{vnd(pays)}</span>
+          {listPrice !== null && (
             <span className="rounded-sm bg-accent px-1 text-xs font-semibold text-accent-foreground">
               {t("off", { percent: off })}
             </span>
           )}
         </p>
-        {book.listPrice && (
+        {listPrice !== null && (
           <p className="text-xs text-muted-foreground tabular-nums">
             <span className="sr-only">{t("listPrice")} </span>
-            <s>{vnd(book.listPrice)}</s>
+            <s>{vnd(listPrice)}</s>
           </p>
         )}
       </div>

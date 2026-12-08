@@ -37,7 +37,7 @@ export function GenreStamp({
       <span className="stamp-perforated block bg-secondary p-2">
         <span
           className={cn(
-            "relative flex aspect-[4/5] flex-col justify-between overflow-hidden p-3",
+            "relative flex aspect-[2/3] flex-col justify-between overflow-hidden p-3",
             image ? "bg-night text-white" : TONES[index % TONES.length],
           )}
         >
