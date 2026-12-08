@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ImagePlusIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import type { Area } from "react-easy-crop";
 
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -17,13 +18,18 @@ import {
   type BookImage,
 } from "@/lib/validations/book";
 
+import { cropImage } from "../lib/crop-image";
+import { BookImageCropDialog } from "./book-image-crop-dialog";
 import { ImageWithFallback } from "./image-with-fallback";
 
 const ACCEPT = BOOK_IMAGE_TYPES.join(",");
 
+type Slot = number | "add";
+
 /**
  * Up to 5 images, the first is the cover. Each can be removed or replaced in place (keeping its position, so a
- * replaced cover stays the cover). Picks upload to S3 right away; nothing is saved until the form is.
+ * replaced cover stays the cover). Each pick is cropped to 2:3, one at a time, then uploaded to S3 right away;
+ * nothing is saved until the form is.
  */
 export function BookImagesField({
   id,
@@ -46,9 +52,13 @@ export function BookImagesField({
   const te = useTranslations("Errors");
   const locale = useLocale();
   // Which slot is uploading: an image's index when replacing it, "add" for new ones.
-  const [uploading, setUploading] = React.useState<number | "add" | null>(
-    null,
-  );
+  const [uploading, setUploading] = React.useState<Slot | null>(null);
+  // Picked files still to crop, in order, and where they go.
+  const [queue, setQueue] = React.useState<{
+    files: File[];
+    slot: Slot;
+    tooMany: boolean;
+  } | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const previews = React.useRef<string[]>([]);
   const blocked = uploading !== null || !!disabled;
@@ -62,7 +72,7 @@ export function BookImagesField({
   /** Checks and uploads `files`, then hands the new images to `apply`. False when nothing was uploaded. */
   async function upload(
     files: File[],
-    slot: number | "add",
+    slot: Slot,
     apply: (added: BookImage[]) => BookImage[],
   ) {
     setError(null);
@@ -100,20 +110,47 @@ export function BookImagesField({
     }
   }
 
-  async function add(files: File[]) {
+  /** Queues `files` for cropping; the crop dialog then works through them. */
+  function pick(files: File[], slot: Slot) {
+    setError(null);
     if (files.length === 0) return;
-    const ok = await upload(files.slice(0, room), "add", (added) => [
-      ...value,
-      ...added,
-    ]);
-    if (ok && files.length > room) setError(t("tooMany"));
+    if (files.some((f) => !BOOK_IMAGE_TYPES.includes(f.type))) {
+      setError(t("wrongType"));
+      return;
+    }
+    const limit = slot === "add" ? room : 1;
+    setQueue({
+      files: files.slice(0, limit),
+      slot,
+      tooMany: files.length > limit,
+    });
   }
 
-  function replace(index: number, file: File | undefined) {
-    if (!file) return;
-    void upload([file], index, ([image]) =>
-      value.map((v, i) => (i === index ? image : v)),
+  /** Moves to the next queued file; after the last, reports files dropped for lack of room. */
+  function next() {
+    if (!queue) return;
+    const rest = queue.files.slice(1);
+    setQueue(rest.length ? { ...queue, files: rest } : null);
+    if (!rest.length && queue.tooMany) setError(t("tooMany"));
+  }
+
+  async function crop(area: Area) {
+    if (!queue) return;
+    const { files, slot } = queue;
+    let file: File;
+    try {
+      file = await cropImage(files[0], area);
+    } catch {
+      setError(t("uploadFailed"));
+      return next();
+    }
+    setQueue(null); // close the dialog while uploading; next() re-opens it for the rest
+    await upload([file], slot, (added) =>
+      slot === "add"
+        ? [...value, ...added]
+        : value.map((v, i) => (i === slot ? added[0] : v)),
     );
+    next();
   }
 
   return (
@@ -122,7 +159,7 @@ export function BookImagesField({
         {value.map((image, i) => (
           <li
             key={image.key}
-            className="relative h-32 w-24 overflow-hidden rounded-md border border-input bg-muted"
+            className="relative h-36 w-24 overflow-hidden rounded-md border border-input bg-muted"
           >
             <ImageWithFallback
               src={image.url}
@@ -166,7 +203,7 @@ export function BookImagesField({
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   e.target.value = ""; // picking the same file again still fires change
-                  replace(i, file);
+                  pick(file ? [file] : [], i);
                 }}
                 className="sr-only"
               />
@@ -178,7 +215,7 @@ export function BookImagesField({
           <li>
             <label
               className={cn(
-                "flex h-32 w-24 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-input bg-muted/40 text-center text-xs text-muted-foreground transition-colors hover:bg-muted focus-within:ring-3 focus-within:ring-ring/50",
+                "flex h-36 w-24 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-input bg-muted/40 text-center text-xs text-muted-foreground transition-colors hover:bg-muted focus-within:ring-3 focus-within:ring-ring/50",
                 invalid && "border-destructive",
                 blocked && "pointer-events-none opacity-50",
               )}
@@ -194,7 +231,7 @@ export function BookImagesField({
                 onChange={(e) => {
                   const files = [...(e.target.files ?? [])];
                   e.target.value = ""; // picking the same file again still fires change
-                  void add(files);
+                  pick(files, "add");
                 }}
                 className="sr-only"
               />
@@ -208,6 +245,11 @@ export function BookImagesField({
           </li>
         )}
       </ul>
+      <BookImageCropDialog
+        file={queue?.files[0] ?? null}
+        onCrop={(area) => void crop(area)}
+        onSkip={next}
+      />
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
