@@ -1,6 +1,11 @@
 "use client";
 
-import { LogOutIcon, StoreIcon, UserRoundIcon } from "lucide-react";
+import {
+  CircleUserRoundIcon,
+  LogOutIcon,
+  StoreIcon,
+  UserRoundIcon,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useMyShop } from "@/hooks/use-my-shop";
@@ -46,9 +51,11 @@ export function UserMenu() {
       <div className="flex items-center gap-1">
         <Link
           href="/sign-in"
-          className="flex h-9 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-night-ink transition-colors outline-none hover:bg-night-raised hover:text-moon focus-visible:ring-3 focus-visible:ring-gold/60"
+          aria-label={t("signIn")}
+          className="flex size-9 items-center justify-center rounded-full text-sm font-medium whitespace-nowrap text-night-ink transition-colors outline-none hover:bg-night-raised hover:text-moon focus-visible:ring-3 focus-visible:ring-gold/60 sm:w-auto sm:rounded-md sm:px-3"
         >
-          {t("signIn")}
+          <CircleUserRoundIcon aria-hidden="true" className="size-5 sm:hidden" />
+          <span className="hidden sm:inline">{t("signIn")}</span>
         </Link>
         {/* Phones: no room beside the icons; the sign-in page links to sign-up. */}
         <Link

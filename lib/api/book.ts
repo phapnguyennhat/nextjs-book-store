@@ -35,6 +35,8 @@ export type BookRequest = {
 /** Mirrors BookResponse. `imageUrls` are presigned for an hour, in `imageKeys` order. */
 export type Book = BookRequest & {
   id: number;
+  /** Set once from the title at create; title edits keep it. */
+  slug: string;
   imageUrls: string[];
   hidden: boolean;
   /** Always 0 until the orders module exists. */
@@ -89,6 +91,9 @@ export type Shelf = "NEW" | "DEALS" | "SUGGESTED";
 /** Mirrors StorefrontBookResponse. `price` is the list price; the buyer pays `discountedPrice` when set. */
 export type StorefrontBook = {
   id: number;
+  /** The book's page is /books/{shopSlug}/{slug}. */
+  slug: string;
+  shopSlug: string;
   title: string;
   author: string;
   price: number;
@@ -96,6 +101,22 @@ export type StorefrontBook = {
   /** Presigned for an hour. */
   coverUrl: string;
   shopName: string;
+};
+
+/** Mirrors BookDetailResponse: a book's storefront page. `description` is sanitized HTML. */
+export type BookDetail = {
+  id: number;
+  slug: string;
+  title: string;
+  author: string;
+  description: string;
+  language: BookLanguage;
+  price: number;
+  discountedPrice: number | null;
+  stock: number;
+  /** Presigned for an hour, the cover first. */
+  imageUrls: string[];
+  shop: { name: string; slug: string; logoUrl: string | null };
 };
 
 /**

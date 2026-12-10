@@ -19,7 +19,7 @@ export function BookCard({ book }: { book: StorefrontBook }) {
 
   return (
     <Link
-      href={`/books/${book.id}`}
+      href={`/books/${book.shopSlug}/${book.slug}`}
       className="group relative flex flex-col gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
       {/* Album mount: moon card, the jacket held by two photo corners. */}

@@ -698,5 +698,31 @@
     "title": "Frame the image",
     "zoom": "Zoom",
     "apply": "Use image"
+  },
+  "BookPage": {
+    "home": "Home",
+    "by": "by {author}",
+    "soldBy": "Sold by {shop}",
+    "off": "−{percent}%",
+    "listPrice": "List price",
+    "availability": "Availability",
+    "inStock": "In stock ({count} left)",
+    "outOfStock": "Out of stock",
+    "language": "Language",
+    "about": "About this book",
+    "coverAlt": "Cover of {title}",
+    "photoAlt": "{title}, photo {n}",
+    "showPhoto": "Show photo {n} of {total}",
+    "openViewer": "View larger photo ({n} of {total})",
+    "viewerDescription": "Swipe or use the arrows to browse book photos.",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photoCounter": "{current} / {total}",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "addToCart": "Add to cart",
+    "buyNow": "Buy now",
+    "cartComingSoon": "The cart is coming soon."
   }
 }
