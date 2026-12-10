@@ -723,6 +723,32 @@
     "increase": "Tăng số lượng",
     "addToCart": "Thêm vào giỏ",
     "buyNow": "Mua ngay",
-    "cartComingSoon": "Giỏ hàng sắp ra mắt."
+    "cartComingSoon": "Giỏ hàng sắp ra mắt.",
+    "shopSection": "Hiệu sách",
+    "visitShop": "Xem cửa hàng"
+  },
+  "ShopPage": {
+    "home": "Trang chủ",
+    "metaDescription": "Khám phá sách từ {shop} trên Thoth.",
+    "logoAlt": "Logo {name}",
+    "categoriesLabel": "Danh mục sách",
+    "allCategories": "Tất cả",
+    "sortLabel": "Sắp xếp",
+    "sort": {
+      "newest": "Mới nhất",
+      "price-asc": "Giá: thấp đến cao",
+      "price-desc": "Giá: cao đến thấp",
+      "title-asc": "Tên sách: A–Z"
+    },
+    "bookCount": "{count} cuốn sách",
+    "emptyTitle": "Chưa có sách nào",
+    "emptyBody": "Hiệu sách này chưa đăng bán cuốn sách nào.",
+    "emptyCategoryTitle": "Không có sách trong danh mục này",
+    "emptyCategoryBody": "Hãy thử chuyển về xem tất cả sách.",
+    "showAll": "Xem tất cả sách",
+    "pagination": "Phân trang sách",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "goToPage": "Trang {page}"
   }
 }

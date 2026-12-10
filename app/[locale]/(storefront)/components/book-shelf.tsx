@@ -8,7 +8,7 @@ import { errorText } from "@/lib/api/error-text";
 
 import { useLoadMore } from "../hooks/use-load-more";
 import { shelfItem } from "../lib/shelf-item";
-import { BookCard } from "./book-card";
+import { BookCard } from "@/components/storefront/book-card";
 import { HomeCarousel } from "./home-carousel";
 
 const SHELF_SIZE = 12;

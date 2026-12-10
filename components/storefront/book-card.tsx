@@ -7,7 +7,14 @@ import type { StorefrontBook } from "@/lib/api/book";
 import { BookCover } from "./book-cover";
 
 /** A book on a shelf: mounted jacket, title, author, store and price. */
-export function BookCard({ book }: { book: StorefrontBook }) {
+export function BookCard({
+  book,
+  hideShop = false,
+}: {
+  book: StorefrontBook;
+  /** Omit the seller line when the card already sits on that shop's own page. */
+  hideShop?: boolean;
+}) {
   const t = useTranslations("Home");
   const format = useFormatter();
   const vnd = (n: number) =>
@@ -37,10 +44,12 @@ export function BookCard({ book }: { book: StorefrontBook }) {
           {book.title}
         </h3>
         <p className="truncate text-xs text-muted-foreground">{book.author}</p>
-        <p className="flex items-center gap-1 text-xs font-medium text-teal">
-          <BadgeCheckIcon aria-hidden="true" className="size-3.5 shrink-0" />
-          <span className="truncate">{book.shopName}</span>
-        </p>
+        {!hideShop && (
+          <p className="flex items-center gap-1 text-xs font-medium text-teal">
+            <BadgeCheckIcon aria-hidden="true" className="size-3.5 shrink-0" />
+            <span className="truncate">{book.shopName}</span>
+          </p>
+        )}
         <p className="mt-1 flex items-baseline gap-2 tabular-nums">
           <span className="text-base font-bold">{vnd(pays)}</span>
           {listPrice !== null && (

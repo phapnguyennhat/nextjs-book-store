@@ -723,6 +723,32 @@
     "increase": "Increase quantity",
     "addToCart": "Add to cart",
     "buyNow": "Buy now",
-    "cartComingSoon": "The cart is coming soon."
+    "cartComingSoon": "The cart is coming soon.",
+    "shopSection": "Bookstore",
+    "visitShop": "View shop"
+  },
+  "ShopPage": {
+    "home": "Home",
+    "metaDescription": "Browse books from {shop} on Thoth.",
+    "logoAlt": "{name} logo",
+    "categoriesLabel": "Book categories",
+    "allCategories": "All",
+    "sortLabel": "Sort by",
+    "sort": {
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "title-asc": "Title: A–Z"
+    },
+    "bookCount": "{count, plural, =0 {No books} =1 {1 book} other {# books}}",
+    "emptyTitle": "No books listed yet",
+    "emptyBody": "This bookstore hasn’t listed any books yet.",
+    "emptyCategoryTitle": "No books in this category",
+    "emptyCategoryBody": "Try switching back to all books.",
+    "showAll": "Show all books",
+    "pagination": "Book pages",
+    "previous": "Previous",
+    "next": "Next",
+    "goToPage": "Page {page}"
   }
 }
