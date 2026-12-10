@@ -4,6 +4,7 @@ import {
   type CursorPage,
   type UploadUrl,
 } from "@/lib/api/client";
+import type { PublicCategory } from "@/lib/api/category";
 
 export type KycStatus =
   "NOT_SUBMITTED" | "DRAFT" | "PENDING" | "APPROVED" | "REJECTED";
@@ -79,6 +80,26 @@ export type StorefrontShop = {
   logoUrl: string | null;
   verifiedAt: string | null;
 };
+
+/** Mirrors ShopResponse: a storefront shop's public page details. */
+export type StorefrontShopDetail = {
+  id: number;
+  name: string;
+  slug: string;
+  description: string | null;
+  phone: string;
+  email: string;
+  logoUrl: string | null;
+  verifiedAt: string | null;
+};
+
+/** Public, no sign-in needed: categories in which this shop currently has visible books, in display order. */
+export function listShopCategories(slug: string, locale: string) {
+  return api<PublicCategory[]>(
+    `/api/shops/${encodeURIComponent(slug)}/categories`,
+    { locale },
+  );
+}
 
 /** Public, no sign-in needed: one slice of the approved, unlocked shops (most recently verified first). Start with `cursor` null. */
 export function listShopFeed(

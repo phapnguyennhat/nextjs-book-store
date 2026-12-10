@@ -119,6 +119,51 @@ export type BookDetail = {
   shop: { name: string; slug: string; logoUrl: string | null };
 };
 
+export const SHOP_BOOK_SORTS = [
+  "newest",
+  "price-asc",
+  "price-desc",
+  "title-asc",
+] as const;
+export type ShopBookSort = (typeof SHOP_BOOK_SORTS)[number];
+
+const SHOP_SORT_PARAMS: Record<ShopBookSort, string> = {
+  newest: "createdAt,desc",
+  "price-asc": "price,asc",
+  "price-desc": "price,desc",
+  "title-asc": "title,asc",
+};
+
+/**
+ * Public, no sign-in needed: offset pages of one storefront shop's visible books, optionally filtered by categoryId.
+ */
+export function listShopBooks(
+  shopSlug: string,
+  {
+    categoryId,
+    sort,
+    page,
+    size,
+  }: {
+    categoryId: number | null;
+    sort: ShopBookSort;
+    page: number;
+    size: number;
+  },
+  locale: string,
+) {
+  const query = new URLSearchParams({
+    page: String(page),
+    size: String(size),
+    sort: SHOP_SORT_PARAMS[sort],
+  });
+  if (categoryId !== null) query.set("categoryId", String(categoryId));
+  return api<Page<StorefrontBook>>(
+    `/api/shops/${encodeURIComponent(shopSlug)}/books?${query}`,
+    { locale },
+  );
+}
+
 /**
  * Public, no sign-in needed: one slice of a shelf (visible books of approved shops), for infinite scroll. Start with
  * `cursor` null. DEALS is discounted only; SUGGESTED is a shuffle that holds still while you follow its cursors.

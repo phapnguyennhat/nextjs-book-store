@@ -6,6 +6,7 @@ import { getStorefrontBook } from "@/lib/api/book-server";
 
 import { BookDescription } from "./components/book-description";
 import { BookOverview } from "./components/book-overview";
+import { BookShop } from "./components/book-shop";
 import type { Locale } from "./lib/book-page-params";
 import { plainText } from "./lib/plain-text";
 
@@ -42,6 +43,7 @@ export default function BookPage({
   return (
     <>
       <BookOverview params={params} />
+      <BookShop params={params} />
       <BookDescription params={params} />
     </>
   );
