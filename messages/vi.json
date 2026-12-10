@@ -698,5 +698,31 @@
     "title": "Căn khung ảnh",
     "zoom": "Thu phóng",
     "apply": "Dùng ảnh này"
+  },
+  "BookPage": {
+    "home": "Trang chủ",
+    "by": "Tác giả: {author}",
+    "soldBy": "Bán bởi {shop}",
+    "off": "−{percent}%",
+    "listPrice": "Giá bìa",
+    "availability": "Tình trạng",
+    "inStock": "Còn hàng (còn {count} cuốn)",
+    "outOfStock": "Hết hàng",
+    "language": "Ngôn ngữ",
+    "about": "Giới thiệu sách",
+    "coverAlt": "Bìa sách {title}",
+    "photoAlt": "{title}, ảnh {n}",
+    "showPhoto": "Xem ảnh {n}/{total}",
+    "openViewer": "Xem ảnh lớn ({n}/{total})",
+    "viewerDescription": "Vuốt hoặc dùng mũi tên để xem các ảnh sách.",
+    "previousPhoto": "Ảnh trước",
+    "nextPhoto": "Ảnh tiếp theo",
+    "photoCounter": "{current} / {total}",
+    "quantity": "Số lượng",
+    "decrease": "Giảm số lượng",
+    "increase": "Tăng số lượng",
+    "addToCart": "Thêm vào giỏ",
+    "buyNow": "Mua ngay",
+    "cartComingSoon": "Giỏ hàng sắp ra mắt."
   }
 }

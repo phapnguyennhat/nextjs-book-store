@@ -32,6 +32,8 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
   return {
+    // makes relative canonical/hreflang/OG URLs absolute, as search engines expect
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
     title: { default: t("title"), template: "%s · Thoth" },
     description: t("description"),
   };
