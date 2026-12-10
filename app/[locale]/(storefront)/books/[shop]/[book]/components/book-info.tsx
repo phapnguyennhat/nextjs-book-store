@@ -60,7 +60,7 @@ export function BookInfo({ book }: { book: BookDetail }) {
         <dd>{tl(book.language)}</dd>
       </dl>
 
-      <BookBuyActions stock={book.stock} />
+      <BookBuyActions bookId={book.id} stock={book.stock} />
     </div>
   );
 }
