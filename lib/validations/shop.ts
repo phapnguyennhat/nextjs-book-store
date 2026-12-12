@@ -32,7 +32,10 @@ export const createShopSchema = (t: ValidationT) =>
     description: z.string().trim().max(2000, t("tooLong", { max: 2000 })),
     phone: pattern(t, /^\+?\d{9,15}$/, "phoneFormat"),
     email: emailSchema(t),
+    // address text + point always travel together from the map picker; the user never types them
     pickupAddress: text(t, 500),
+    pickupLat: z.number(),
+    pickupLng: z.number(),
   });
 
 export type ShopValues = z.output<ReturnType<typeof createShopSchema>>;

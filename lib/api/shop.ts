@@ -20,10 +20,18 @@ export type ShopRequest = {
   phone: string;
   email: string;
   pickupAddress: string;
+  /** Where the shop ships from, picked on the map. */
+  pickupLat: number;
+  pickupLng: number;
 };
 
 /** Mirrors MyShopResponse: the owner's view, with the KYC state that decides what the seller does next. */
-export type MyShop = Required<Omit<ShopRequest, "description">> & {
+export type MyShop = Required<
+  Omit<ShopRequest, "description" | "pickupLat" | "pickupLng">
+> & {
+  /** Null on shops created before the map picker: they pick a location when next saving. */
+  pickupLat: number | null;
+  pickupLng: number | null;
   id: number;
   description: string | null;
   /** Presigned for an hour; null until a logo is set. */

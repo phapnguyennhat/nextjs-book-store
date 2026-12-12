@@ -4,7 +4,7 @@ import { safeNext } from "./safe-redirect.ts";
 const GUEST_ONLY = /^\/(?:(vi|en)\/)?(?:sign-in|sign-up)\/?$/;
 
 /** Pages that bounce signed-out visitors straight to sign-in at the proxy instead of rendering a skeleton first. */
-const SIGNED_IN_ONLY = /^\/(?:(vi|en)\/)?(cart)\/?$/;
+const SIGNED_IN_ONLY = /^\/(?:(vi|en)\/)?(cart|checkout)\/?$/;
 
 /**
  * Where to send a signed-in visitor who opened a guest-only page, or null to let the request through.

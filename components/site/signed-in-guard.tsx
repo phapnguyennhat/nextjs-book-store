@@ -8,10 +8,10 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { logout } from "@/lib/api/auth";
 
 /**
- * Fallback client guard if a dead/revoked access_token cookie let the request past proxy.ts:
+ * Signed-in-only pages (cart, checkout). Fallback client guard if a dead/revoked access_token cookie let the request past proxy.ts:
  * clears the cookies first so /sign-in won't bounce back, then redirects to sign-in.
  */
-export function CartGuard() {
+export function SignedInGuard() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();

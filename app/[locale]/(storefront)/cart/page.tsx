@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { SignedInGuard } from "@/components/site/signed-in-guard";
 import type { routing } from "@/i18n/routing";
 
 import { CartContent } from "./components/cart-content";
-import { CartGuard } from "./components/cart-guard";
 import { CartHeader } from "./components/cart-header";
 
 type Locale = (typeof routing.locales)[number];
@@ -28,7 +28,7 @@ export default async function CartPage({
 
   return (
     <>
-      <CartGuard />
+      <SignedInGuard />
       <CartHeader />
       <CartContent />
     </>
