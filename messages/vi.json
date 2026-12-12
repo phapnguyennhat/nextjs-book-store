@@ -762,7 +762,7 @@
     "viewCart": "Xem giỏ hàng",
     "itemCount": "{count} cuốn",
     "quantityShort": "× {count}",
-    "selectedSummary": "Đã chọn ({count})",
+    "selectedSummary": "Tổng ({count})",
     "emptyTitle": "Giỏ hàng đang trống",
     "emptyBody": "Khám phá sách từ các hiệu sách đã xác minh và thêm những cuốn bạn muốn mua.",
     "browse": "Xem sách",
@@ -784,7 +784,7 @@
     "selectedBooks": "Số sách đã chọn",
     "savings": "Tiết kiệm",
     "total": "Tạm tính",
-    "checkout": "Tiến hành thanh toán ({count})",
+    "checkout": "Thanh toán ({count})",
     "checkoutComingSoon": "Màn hình thanh toán sắp ra mắt. Các sách bạn đã chọn vẫn được lưu lại."
   }
 }

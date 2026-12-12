@@ -64,13 +64,14 @@ export function CartToolbar({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
+          size="icon-sm"
+          aria-label={t("removeSelected")}
+          title={t("removeSelected")}
           disabled={selectedCount === 0 || removeSelected.isPending}
           onClick={() => void clearSelected()}
           className="text-muted-foreground hover:text-destructive"
         >
-          <Trash2Icon aria-hidden="true" data-icon="inline-start" />
-          {t("removeSelected")}
+          <Trash2Icon aria-hidden="true" />
         </Button>
       </CardContent>
     </Card>

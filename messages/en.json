@@ -784,7 +784,7 @@
     "selectedBooks": "Selected books",
     "savings": "Savings",
     "total": "Subtotal",
-    "checkout": "Proceed to payment ({count})",
+    "checkout": "Pay ({count})",
     "checkoutComingSoon": "Payment screen is coming soon. Your selected items are saved."
   }
 }
