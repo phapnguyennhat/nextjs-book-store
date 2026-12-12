@@ -131,7 +131,8 @@
     "priceInvalid": "Enter an amount from 1 to 1,000,000,000 đồng.",
     "stockInvalid": "Enter a whole number from 0 to 1,000,000.",
     "discountTooHigh": "The sale price must be lower than the price.",
-    "imagesRequired": "Add at least one image."
+    "imagesRequired": "Add at least one image.",
+    "locationRequired": "Search an address or click the map to choose a location."
   },
   "Errors": {
     "network": "Can’t reach the server. Check your connection and try again.",
@@ -294,7 +295,8 @@
       "label": "Store email"
     },
     "pickupAddress": {
-      "label": "Pickup address"
+      "label": "Pickup address",
+      "placeholder": "Click to choose on the map"
     },
     "submit": "Create store",
     "save": "Next step"
@@ -683,7 +685,8 @@
     "nav": {
       "label": "Account",
       "profile": "Profile",
-      "orders": "Orders"
+      "orders": "Orders",
+      "addresses": "Addresses"
     },
     "orders": {
       "metaTitle": "Your orders",
@@ -692,6 +695,14 @@
       "emptyTitle": "No orders yet",
       "emptyBody": "When you check out, each bookstore’s order shows up here so you can follow it.",
       "browse": "Browse books"
+    },
+    "addresses": {
+      "metaTitle": "Your addresses",
+      "title": "Your addresses",
+      "lead": "Where we deliver your books. Choose one at checkout, or add a new one.",
+      "add": "Add address",
+      "emptyTitle": "No addresses yet",
+      "emptyBody": "Add a delivery address with a pin on the map. You can keep up to 10."
     }
   },
   "ImageCrop": {
@@ -784,7 +795,75 @@
     "selectedBooks": "Selected books",
     "savings": "Savings",
     "total": "Subtotal",
-    "checkout": "Pay ({count})",
-    "checkoutComingSoon": "Payment screen is coming soon. Your selected items are saved."
+    "checkout": "Pay ({count})"
+  },
+  "Address": {
+    "map": {
+      "label": "Map: click to choose a location",
+      "noKey": "The map isn’t configured yet (missing NEXT_PUBLIC_VIETMAP_TILEMAP_KEY). You can still search an address."
+    },
+    "search": {
+      "placeholder": "Search an address, e.g. 197 Tran Phu",
+      "empty": "No matching address. Try fewer words, or click the map.",
+      "error": "Address search isn’t available right now. You can click the map instead.",
+      "mapHint": "Click the map or drag the pin to fine-tune the exact spot."
+    },
+    "form": {
+      "addTitle": "Add an address",
+      "editTitle": "Edit address",
+      "lead": "Pin your delivery spot, then tell us who receives it.",
+      "location": "Location",
+      "detail": "Apartment, floor, gate code (optional)",
+      "detailPlaceholder": "e.g. Block B, floor 5, call on arrival",
+      "recipient": "Recipient",
+      "phone": "Phone",
+      "makeDefault": "Use as my default address",
+      "add": "Save address",
+      "save": "Save changes",
+      "added": "Address added.",
+      "updated": "Address updated."
+    },
+    "card": {
+      "default": "Default",
+      "makeDefault": "Make default",
+      "edit": "Edit address",
+      "delete": "Delete address",
+      "defaultSet": "Default address changed."
+    },
+    "delete": {
+      "title": "Delete this address?",
+      "body": "“{address}” will be removed from your address book.",
+      "cancel": "Keep it",
+      "confirm": "Delete"
+    },
+    "picker": {
+      "title": "Pick your pickup address",
+      "lead": "Search an address or click the map.",
+      "confirm": "Use this address"
+    }
+  },
+  "Checkout": {
+    "metaTitle": "Checkout",
+    "home": "Home",
+    "cart": "Cart",
+    "title": "Checkout",
+    "address": {
+      "title": "Delivery address",
+      "lead": "Choose where to send your books.",
+      "manage": "Manage addresses",
+      "empty": "You have no saved address yet. Add one to continue.",
+      "add": "Add a new address",
+      "default": "Default"
+    },
+    "summary": {
+      "title": "Order summary",
+      "books": "Books",
+      "savings": "Savings",
+      "total": "Total",
+      "nothingSelected": "No books are selected.",
+      "backToCart": "Back to cart",
+      "placeOrder": "Place order",
+      "comingSoon": "Placing orders is coming soon."
+    }
   }
 }

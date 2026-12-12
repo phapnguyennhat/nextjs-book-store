@@ -131,7 +131,8 @@
     "priceInvalid": "Nhập số tiền từ 1 đến 1.000.000.000 đồng.",
     "stockInvalid": "Nhập số nguyên từ 0 đến 1.000.000.",
     "discountTooHigh": "Giá khuyến mãi phải thấp hơn giá bán.",
-    "imagesRequired": "Hãy thêm ít nhất một ảnh."
+    "imagesRequired": "Hãy thêm ít nhất một ảnh.",
+    "locationRequired": "Hãy tìm địa chỉ hoặc bấm vào bản đồ để chọn vị trí."
   },
   "Errors": {
     "network": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
@@ -294,7 +295,8 @@
       "label": "Email cửa hàng"
     },
     "pickupAddress": {
-      "label": "Địa chỉ lấy hàng"
+      "label": "Địa chỉ lấy hàng",
+      "placeholder": "Bấm để chọn trên bản đồ"
     },
     "submit": "Tạo cửa hàng",
     "save": "Bước tiếp theo"
@@ -683,7 +685,8 @@
     "nav": {
       "label": "Tài khoản",
       "profile": "Hồ sơ",
-      "orders": "Đơn hàng"
+      "orders": "Đơn hàng",
+      "addresses": "Địa chỉ"
     },
     "orders": {
       "metaTitle": "Đơn hàng của bạn",
@@ -692,6 +695,14 @@
       "emptyTitle": "Chưa có đơn hàng",
       "emptyBody": "Khi bạn thanh toán, đơn của từng hiệu sách sẽ hiện ở đây để bạn theo dõi.",
       "browse": "Xem sách"
+    },
+    "addresses": {
+      "metaTitle": "Địa chỉ của bạn",
+      "title": "Địa chỉ của bạn",
+      "lead": "Nơi chúng tôi giao sách cho bạn. Chọn một địa chỉ khi thanh toán, hoặc thêm địa chỉ mới.",
+      "add": "Thêm địa chỉ",
+      "emptyTitle": "Chưa có địa chỉ nào",
+      "emptyBody": "Thêm địa chỉ giao hàng bằng cách ghim trên bản đồ. Bạn có thể lưu tối đa 10 địa chỉ."
     }
   },
   "ImageCrop": {
@@ -784,7 +795,75 @@
     "selectedBooks": "Số sách đã chọn",
     "savings": "Tiết kiệm",
     "total": "Tạm tính",
-    "checkout": "Thanh toán ({count})",
-    "checkoutComingSoon": "Màn hình thanh toán sắp ra mắt. Các sách bạn đã chọn vẫn được lưu lại."
+    "checkout": "Thanh toán ({count})"
+  },
+  "Address": {
+    "map": {
+      "label": "Bản đồ: bấm để chọn vị trí",
+      "noKey": "Bản đồ chưa được cấu hình (thiếu NEXT_PUBLIC_VIETMAP_TILEMAP_KEY). Bạn vẫn có thể tìm địa chỉ."
+    },
+    "search": {
+      "placeholder": "Tìm địa chỉ, ví dụ 197 Trần Phú",
+      "empty": "Không có địa chỉ phù hợp. Thử ít từ hơn, hoặc bấm vào bản đồ.",
+      "error": "Hiện chưa tìm được địa chỉ. Bạn có thể bấm vào bản đồ để chọn.",
+      "mapHint": "Bấm vào bản đồ hoặc kéo ghim để chọn đúng vị trí."
+    },
+    "form": {
+      "addTitle": "Thêm địa chỉ",
+      "editTitle": "Sửa địa chỉ",
+      "lead": "Ghim nơi nhận hàng, rồi cho chúng tôi biết ai nhận.",
+      "location": "Vị trí",
+      "detail": "Căn hộ, tầng, mã cổng (không bắt buộc)",
+      "detailPlaceholder": "Ví dụ: Tòa B, tầng 5, gọi khi tới",
+      "recipient": "Người nhận",
+      "phone": "Số điện thoại",
+      "makeDefault": "Đặt làm địa chỉ mặc định",
+      "add": "Lưu địa chỉ",
+      "save": "Lưu thay đổi",
+      "added": "Đã thêm địa chỉ.",
+      "updated": "Đã cập nhật địa chỉ."
+    },
+    "card": {
+      "default": "Mặc định",
+      "makeDefault": "Đặt mặc định",
+      "edit": "Sửa địa chỉ",
+      "delete": "Xóa địa chỉ",
+      "defaultSet": "Đã đổi địa chỉ mặc định."
+    },
+    "delete": {
+      "title": "Xóa địa chỉ này?",
+      "body": "“{address}” sẽ bị xóa khỏi sổ địa chỉ của bạn.",
+      "cancel": "Giữ lại",
+      "confirm": "Xóa"
+    },
+    "picker": {
+      "title": "Chọn địa chỉ lấy hàng",
+      "lead": "Tìm địa chỉ hoặc bấm vào bản đồ.",
+      "confirm": "Dùng địa chỉ này"
+    }
+  },
+  "Checkout": {
+    "metaTitle": "Thanh toán",
+    "home": "Trang chủ",
+    "cart": "Giỏ hàng",
+    "title": "Thanh toán",
+    "address": {
+      "title": "Địa chỉ giao hàng",
+      "lead": "Chọn nơi nhận sách.",
+      "manage": "Quản lý địa chỉ",
+      "empty": "Bạn chưa có địa chỉ nào. Hãy thêm một địa chỉ để tiếp tục.",
+      "add": "Thêm địa chỉ mới",
+      "default": "Mặc định"
+    },
+    "summary": {
+      "title": "Tóm tắt đơn hàng",
+      "books": "Số sách",
+      "savings": "Tiết kiệm",
+      "total": "Tổng",
+      "nothingSelected": "Chưa chọn cuốn sách nào.",
+      "backToCart": "Về giỏ hàng",
+      "placeOrder": "Đặt hàng",
+      "comingSoon": "Tính năng đặt hàng sẽ sớm có."
+    }
   }
 }

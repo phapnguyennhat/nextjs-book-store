@@ -1,7 +1,6 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,12 +12,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useRouter } from "@/i18n/navigation";
 import type { CartSummary } from "@/lib/api/cart";
 
 /** Sticky checkout summary for the items currently chosen in the cart. */
 export function CartSummaryCard({ summary }: { summary: CartSummary }) {
   const t = useTranslations("Cart");
   const format = useFormatter();
+  const router = useRouter();
   const vnd = (n: number) =>
     format.number(n, { style: "currency", currency: "VND" });
 
@@ -60,7 +61,7 @@ export function CartSummaryCard({ summary }: { summary: CartSummary }) {
           size="lg"
           className="w-full"
           disabled={summary.selectedItemCount === 0}
-          onClick={() => toast.info(t("checkoutComingSoon"))}
+          onClick={() => router.push("/checkout")}
         >
           {t("checkout", { count: summary.selectedItemCount })}
         </Button>

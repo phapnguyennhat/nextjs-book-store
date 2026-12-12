@@ -1,6 +1,6 @@
 "use client";
 
-import { PackageIcon, StoreIcon, UserRoundIcon } from "lucide-react";
+import { MapPinIcon, PackageIcon, StoreIcon, UserRoundIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useMyShop } from "@/hooks/use-my-shop";
@@ -22,6 +22,12 @@ export function AccountNav() {
       href: approved ? "/seller" : "/sell",
       label: approved ? th("manageShop") : th("registerShop"),
       icon: StoreIcon,
+      exact: false,
+    },
+    {
+      href: "/profile/addresses",
+      label: t("addresses"),
+      icon: MapPinIcon,
       exact: false,
     },
     {
